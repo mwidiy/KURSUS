@@ -25,7 +25,7 @@ export async function callDeepSeekRaw(
 ): Promise<string> {
   const url = process.env.DEEPSEEK_API_URL || "https://zyrouter.com/v1/chat/completions";
   const apiKey = process.env.DEEPSEEK_API_KEY;
-  const model = process.env.DEEPSEEK_MODEL || "deepseek-v4-pro";
+  const model = process.env.DEEPSEEK_MODEL || "claude-haiku-5-5";
 
   if (!apiKey) {
     throw new Error("Missing DEEPSEEK_API_KEY");
