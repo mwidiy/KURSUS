@@ -141,6 +141,10 @@ export async function ensureBab1Seeded(profileId = DEFAULT_PROFILE_ID) {
         chapter_number: 1,
         total_interactions: 0,
         active_tier: 1,
+        current_streak: 0,
+        tier1_completed: false,
+        tier2_completed: false,
+        tier3_completed: false,
       },
       { onConflict: "profile_id" }
     );

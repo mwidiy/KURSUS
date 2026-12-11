@@ -201,7 +201,14 @@ export async function PATCH(req: NextRequest) {
 
       await supabase
         .from("lr_stage2_meta")
-        .update({ total_interactions: 0, active_tier: 1 })
+        .update({
+          total_interactions: 0,
+          active_tier: 1,
+          current_streak: 0,
+          tier1_completed: false,
+          tier2_completed: false,
+          tier3_completed: false,
+        })
         .eq("profile_id", DEFAULT_PROFILE_ID);
 
       await supabase

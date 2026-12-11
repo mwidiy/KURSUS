@@ -22,9 +22,23 @@ export default function Stage2Page() {
 
   const [tier, setTier] = useState<1 | 2 | 3>(1);
   const [drill, setDrill] = useState<Stage2DrillItem | null>(null);
-  const [bucket, setBucket] = useState<Stage2BucketData | null>(null);
   const [allBuckets, setAllBuckets] = useState<Stage2BucketData[]>([]);
   const [totalInteractions, setTotalInteractions] = useState(0);
+  const [meta, setMeta] = useState<{
+    active_tier: 1 | 2 | 3;
+    current_streak: number;
+    tier1_completed: boolean;
+    tier2_completed: boolean;
+    tier3_completed: boolean;
+  }>({
+    active_tier: 1,
+    current_streak: 0,
+    tier1_completed: false,
+    tier2_completed: false,
+    tier3_completed: false,
+  });
+  const [displayStreak, setDisplayStreak] = useState(0);
+  const [devBypass, setDevBypass] = useState(false);
 
   const [answer, setAnswer] = useState("");
   const [usedHint, setUsedHint] = useState(false);
@@ -41,19 +55,26 @@ export default function Stage2Page() {
   } | null>(null);
 
   const loadNextDrill = useCallback(
-    async (targetTier: 1 | 2 | 3, lastId?: string) => {
-      const qs = new URLSearchParams({ tier: String(targetTier) });
+    async (targetTier?: 1 | 2 | 3, lastId?: string) => {
+      const qs = new URLSearchParams();
+      if (targetTier) qs.set("tier", String(targetTier));
       if (lastId) qs.set("lastDrillId", lastId);
       const res = await fetch(`/api/stage2/next?${qs.toString()}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
+        setTier(data.tier ?? 1);
         setDrill(data.drill);
-        setBucket(data.bucket);
         setAllBuckets(data.buckets ?? []);
         setTotalInteractions(data.totalInteractions ?? 0);
+        setDevBypass(Boolean(data.devBypass));
+        if (data.meta) {
+          setMeta(data.meta);
+          setDisplayStreak(data.meta.current_streak ?? 0);
+        }
         const done =
-          (data.buckets ?? []).length === 12 &&
-          (data.buckets ?? []).every((b: Stage2BucketData) => b.mastery_score >= 3);
+          Boolean(data.meta?.tier3_completed) ||
+          ((data.buckets ?? []).length === 12 &&
+            (data.buckets ?? []).every((b: Stage2BucketData) => b.mastery_score >= 3));
         setStage2Completed(done);
       }
       setAnswer("");
@@ -67,7 +88,7 @@ export default function Stage2Page() {
   );
 
   useEffect(() => {
-    loadNextDrill(1);
+    loadNextDrill();
   }, [loadNextDrill]);
 
   useEffect(() => {
@@ -76,7 +97,15 @@ export default function Stage2Page() {
     }
   }, [speech.transcript]);
 
+  const isTierUnlocked = (t: 1 | 2 | 3) => {
+    if (devBypass) return true;
+    if (t === 1) return true;
+    if (t === 2) return meta.tier1_completed;
+    return meta.tier2_completed;
+  };
+
   const handleSelectTier = (nextTier: 1 | 2 | 3) => {
+    if (!isTierUnlocked(nextTier)) return;
     playTap();
     setTier(nextTier);
     loadNextDrill(nextTier, drill?.id);
@@ -110,9 +139,9 @@ export default function Stage2Page() {
         correctedSentence: data.correctedSentence,
       });
 
-      if (data.stage2Completed && data.isCorrect) {
+      if ((data.stage2Completed || data.tierJustCompleted) && data.isCorrect) {
         playLevelComplete();
-      } else if (data.isCorrect && data.bucketScore >= 3) {
+      } else if (data.isCorrect && (data.currentStreak ?? 0) >= 3) {
         playStreak();
       } else if (data.isCorrect) {
         playCorrect();
@@ -129,13 +158,14 @@ export default function Stage2Page() {
       setAllBuckets(data.buckets ?? []);
       setTotalInteractions(data.totalInteractions ?? totalInteractions + 1);
       setStage2Completed(Boolean(data.stage2Completed));
-      setBucket((prev) => (prev ? { ...prev, mastery_score: data.bucketScore } : prev));
+      setDisplayStreak(data.currentStreak ?? 0);
+      if (data.meta) setMeta(data.meta);
     } finally {
       setSubmitting(false);
     }
   };
 
-  const masteredCount = allBuckets.filter((b) => b.mastery_score >= 3).length;
+  const framesAtCurrentTier = allBuckets.filter((b) => b.mastery_score >= tier).length;
   const totalScoreSum = allBuckets.reduce((acc, b) => acc + Math.min(3, b.mastery_score), 0);
   const progressPct = Math.round((totalScoreSum / 36) * 100);
 
@@ -195,30 +225,39 @@ export default function Stage2Page() {
           >
             {(
               [
-                { id: 1, label: "1. Slot Swap" },
-                { id: 2, label: "2. Blind Trans." },
-                { id: 3, label: "3. Twist & Trap" },
+                { id: 1, label: "1. Slot Swap", done: meta.tier1_completed },
+                { id: 2, label: "2. Blind Trans.", done: meta.tier2_completed },
+                { id: 3, label: "3. Twist & Trap", done: meta.tier3_completed },
               ] as const
-            ).map((t) => (
-              <button
-                key={t.id}
-                role="tab"
-                type="button"
-                aria-selected={tier === t.id}
-                onClick={() => handleSelectTier(t.id)}
-                className={`px-xs py-sm rounded-DEFAULT text-center transition-colors ${
-                  tier === t.id
-                    ? "bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm"
-                    : "text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                }`}
-              >
-                <span className="font-label text-label-sm">{t.label}</span>
-              </button>
-            ))}
+            ).map((t) => {
+              const unlocked = isTierUnlocked(t.id);
+              const selected = tier === t.id;
+              return (
+                <button
+                  key={t.id}
+                  role="tab"
+                  type="button"
+                  disabled={!unlocked}
+                  aria-selected={selected}
+                  onClick={() => handleSelectTier(t.id)}
+                  className={`px-xs py-sm rounded-DEFAULT text-center transition-colors ${
+                    selected
+                      ? "bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm"
+                      : unlocked
+                      ? "text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      : "text-light-on-surface-variant/45 dark:text-dark-on-surface-variant/40 cursor-not-allowed"
+                  }`}
+                >
+                  <span className="font-label text-label-sm">
+                    {t.label} {t.done ? "✓" : !unlocked ? "🔒" : ""}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </section>
 
-        {/* Mastery Bucket (Anti-Hoki) Bar */}
+        {/* Persistent 3-Streak & Mastery Bucket Bar */}
         <section className="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-lg py-md flex flex-col gap-sm">
           <div className="flex items-center justify-between gap-md">
             <div className="flex flex-col">
@@ -227,20 +266,22 @@ export default function Stage2Page() {
                 onClick={() => setShowBucketOverview((v) => !v)}
                 className="text-left font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline"
               >
-                Mastery Bucket (Anti-Hoki) • Lihat 12 Pola
+                Streak Tier {tier} (Anti-Hoki) • Lihat 12 Pola ({framesAtCurrentTier}/12)
               </button>
               <span className="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
-                Pola ini:{" "}
-                <strong className="font-semibold">{bucket?.mastery_score ?? 0} / 3</strong>{" "}
-                benar berturut-turut
+                Benar berturut-turut:{" "}
+                <strong className="font-semibold">{Math.min(3, displayStreak)} / 3</strong>{" "}
+                {displayStreak >= 3 && framesAtCurrentTier < 12
+                  ? "• Selesaikan sisa pola!"
+                  : ""}
               </span>
             </div>
             <div className="flex items-center gap-xs shrink-0">
               {[0, 1, 2].map((idx) => (
                 <span
                   key={idx}
-                  className={`w-6 h-2 rounded-full ${
-                    idx < (bucket?.mastery_score ?? 0)
+                  className={`w-6 h-2 rounded-full transition-colors ${
+                    idx < Math.min(3, displayStreak)
                       ? "bg-light-secondary dark:bg-dark-secondary"
                       : "bg-light-surface-container-highest dark:bg-dark-surface-container-highest"
                   }`}
@@ -501,18 +542,40 @@ export default function Stage2Page() {
             </span>
             <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
           </Link>
+        ) : tier === 1 && meta.tier1_completed ? (
+          <button
+            type="button"
+            onClick={() => handleSelectTier(2)}
+            className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+          >
+            <span className="font-label text-label-lg">
+              Tier 1 Lulus! Lanjut Tier 2: Blind Trans.
+            </span>
+            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        ) : tier === 2 && meta.tier2_completed ? (
+          <button
+            type="button"
+            onClick={() => handleSelectTier(3)}
+            className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+          >
+            <span className="font-label text-label-lg">
+              Tier 2 Lulus! Lanjut Tier 3: Twist &amp; Trap
+            </span>
+            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
         ) : (
           <>
             <div className="flex flex-col">
               <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Target Buka Stage 3
+                Target Tier {tier} (12 Pola + Streak 3)
               </span>
               <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                {masteredCount} / 12 Pola Skor 3
+                {framesAtCurrentTier} / 12 Pola • Streak {Math.min(3, displayStreak)}/3
               </span>
             </div>
             <div className="flex items-center gap-sm">
-              <div className="w-24 h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+              <div className="w-20 h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
                 <div
                   className="h-full rounded-full bg-light-secondary dark:bg-dark-secondary transition-all"
                   style={{ width: `${progressPct}%` }}

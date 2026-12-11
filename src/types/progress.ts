@@ -84,6 +84,10 @@ export interface ProgressPayload {
   stage2Meta: {
     total_interactions: number;
     active_tier: 1 | 2 | 3;
+    current_streak: number;
+    tier1_completed: boolean;
+    tier2_completed: boolean;
+    tier3_completed: boolean;
   };
   stage3Reps: Stage3RepData[];
   stage4Sessions: Stage4SessionData[];

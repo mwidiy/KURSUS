@@ -222,7 +222,7 @@ export const BAB1_GRAMMAR_BLOCKS: GrammarBlock[] = [
         blockCode: "1B",
         type: "scramble",
         prompt: "Susun pertanyaan asal untuk teman sebaya (du):",
-        chips: ["du", "aus", "kommst", "Woher", "?"],
+        chips: ["du", "kommst", "Woher", "?"],
         validAnswers: ["Woher kommst du?", "Woher kommst du"],
         expectedAnswer: "Woher kommst du?",
         explanationId:

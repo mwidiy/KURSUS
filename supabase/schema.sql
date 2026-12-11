@@ -57,7 +57,11 @@ CREATE TABLE IF NOT EXISTS public.lr_stage2_meta (
   profile_id uuid PRIMARY KEY REFERENCES public.lr_profiles(id) ON DELETE CASCADE,
   chapter_number int NOT NULL DEFAULT 1,
   total_interactions int NOT NULL DEFAULT 0,
-  active_tier int NOT NULL DEFAULT 1
+  active_tier int NOT NULL DEFAULT 1,
+  current_streak int NOT NULL DEFAULT 0,
+  tier1_completed boolean NOT NULL DEFAULT false,
+  tier2_completed boolean NOT NULL DEFAULT false,
+  tier3_completed boolean NOT NULL DEFAULT false
 );
 
 CREATE TABLE IF NOT EXISTS public.lr_stage3_reps (

@@ -143,7 +143,7 @@ export default function Stage1Page() {
 
   const handleConfirmScramble = () => {
     const chips = currentQuestion.chips ?? [];
-    if (scramblePicked.length !== chips.length) return;
+    if (scramblePicked.length === 0) return;
     const assembled = scramblePicked.map((i) => chips[i]).join(" ").replace(/\s+([?.!])/g, "$1");
     const valid = (currentQuestion.validAnswers ?? [currentQuestion.expectedAnswer]).some(
       (v) => v.toLowerCase().replace(/[?.!]/g, "") === assembled.toLowerCase().replace(/[?.!]/g, "")
@@ -477,10 +477,7 @@ export default function Stage1Page() {
                     </button>
                     <button
                       type="button"
-                      disabled={
-                        scramblePicked.length !== (currentQuestion.chips?.length ?? 0) ||
-                        submitting
-                      }
+                      disabled={scramblePicked.length === 0 || submitting}
                       onClick={handleConfirmScramble}
                       className="flex-1 py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg disabled:opacity-40"
                     >
