@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="id" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Harian — Sesi Fokus (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'indigo-accent': '#3730A3',
+        'slate-ink': '#1E293B',
+        'sage-50': '#F2F7F4',
+        'sage-200': '#C5DFCE',
+        'sage-600': '#39684C',
+        'sage-800': '#214F36',
+        'amber-50': '#FFFBEB',
+        'amber-200': '#FDE68A',
+        'amber-700': '#B45309',
+        'amber-900': '#78350F',
+        'light-primary': '#3730A3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#312E81',
+        'light-secondary': '#39684C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F3EC',
+        'light-on-secondary-container': '#214F36',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F8',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F9F9F8',
+        'light-surface-dim': '#F3F2EF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EFEFED',
+        'light-surface-container-high': '#EAEAE7',
+        'light-surface-container-highest': '#E5E7EB',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#C7D2FE',
+        'dark-primary': '#A5B4FC',
+        'dark-on-primary': '#1E1B4B',
+        'dark-primary-container': '#312E81',
+        'dark-on-primary-container': '#E0E7FF',
+        'dark-secondary': '#86EFAC',
+        'dark-on-secondary': '#064E3B',
+        'dark-secondary-container': '#1B3B2B',
+        'dark-on-secondary-container': '#BBF7D0',
+        'dark-tertiary': '#FCD34D',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#45270A',
+        'dark-on-tertiary-container': '#FDE68A',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111214',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111214',
+        'dark-surface-dim': '#0D0E10',
+        'dark-surface-bright': '#1E2024',
+        'dark-surface-container-lowest': '#18191C',
+        'dark-surface-container-low': '#1E2024',
+        'dark-surface-container': '#24262B',
+        'dark-surface-container-high': '#2C2E34',
+        'dark-surface-container-highest': '#363840',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#24262B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#2C2E34',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#3730A3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Focus Header (Sidebar / Bottom Nav Hidden) -->
+    <header class="sticky top-0 z-20 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-lg py-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="#dashboard" aria-label="Keluar dari sesi review" class="inline-flex items-center gap-xs px-sm py-xs -ml-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Selesai</span>
+        </a>
+
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Review Harian • Mode Fokus</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Kartu 4 dari 8 • ~2 mnt lagi</span>
+        </div>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Ubah mode tampilan" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+
+      <!-- 1. Segmented Progress Bar (8 Segmen + 1 Segmen Putus-putus Re-queue) -->
+      <div class="flex items-center gap-1" aria-label="Progres 8 kartu review">
+        <span class="h-1.5 flex-1 rounded-full bg-light-secondary dark:bg-dark-secondary" title="Segmen 1: Refleks"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-amber-700 dark:bg-dark-tertiary" title="Segmen 2: Mikir"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-error dark:bg-dark-error" title="Segmen 3: Gagal"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-primary dark:bg-dark-primary" title="Segmen 4: Aktif"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+        <span class="h-1.5 flex-1 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+        <!-- Segmen putus-putus baru karena ada 1 segmen Merah -->
+        <span class="h-1.5 flex-1 rounded-full border border-dashed border-light-error dark:border-dark-error" title="Diselipkan ulang ke antrean belakang"></span>
+      </div>
+    </header>
+
+    <!-- Main Focus Area -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Mode Switcher (Preview Mode Fokus vs Mode Bedah Mini saat Leech Detector aktif) -->
+      <section aria-label="Simulasi Mode Review">
+        <div class="grid grid-cols-2 gap-xs p-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="btn-mode-focus" type="button" class="py-sm px-sm rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-label text-label-sm text-center">
+            Mode Fokus (Mic)
+          </button>
+          <button id="btn-mode-leech" type="button" class="py-sm px-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-center">
+            Mode Bedah Mini (3x)
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW A: Mode Fokus (Kartu Pemicu + Cincin Timer + Evaluasi Instan) -->
+      <div id="view-focus" class="flex flex-col gap-lg">
+
+        <!-- 2. Tengah: Kartu Pemicu & Cincin Timer -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-xl flex flex-col items-center text-center gap-xl">
+          <!-- Corner Metadata -->
+          <div class="w-full flex items-center justify-between gap-sm">
+            <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Bab 1 • Level 3 (Trigger Refleks)</span>
+            </span>
+            <span class="inline-flex items-center px-sm py-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Berkarat</span>
+            </span>
+          </div>
+
+          <!-- Situation Cue -->
+          <div class="flex flex-col gap-xs py-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Pemicu Situasi</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
+              „Tanya asal negara ke orang asing — formal“
+            </h1>
+          </div>
+
+          <!-- Calm Timer Ring + Big Mic Button (No panic countdown numbers) -->
+          <div class="flex flex-col items-center gap-md">
+            <div id="timer-ring" class="p-sm rounded-full border-4 border-light-secondary dark:border-dark-secondary transition-colors duration-surface-enter ease-surface-enter">
+              <button id="focus-mic-btn" type="button" aria-label="Rekam jawaban suara" class="w-20 h-20 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shadow-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[32px]" aria-hidden="true">mic</span>
+              </button>
+            </div>
+            <span id="ring-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Ketuk Mic dan langsung ucapkan dalam bahasa Jerman
+            </span>
+          </div>
+        </article>
+
+        <!-- 3. Bawah: Panel Evaluasi Instan + 1 Baris Transparansi Mesin -->
+        <section aria-label="Panel Evaluasi Instan" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Evaluasi Instan STT</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" data-eval="green" class="eval-sim-btn px-sm py-xs rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Hijau</button>
+              <button type="button" data-eval="yellow" class="eval-sim-btn px-sm py-xs rounded-sm bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm">Kuning</button>
+              <button type="button" data-eval="red" class="eval-sim-btn px-sm py-xs rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Merah</button>
+            </div>
+          </div>
+
+          <!-- Transcript with exact word highlight -->
+          <div class="p-md rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-xs">Transkrip Suara Kamu:</span>
+            <p id="eval-transcript" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+              „Woher kommen Sie?“
+            </p>
+          </div>
+
+          <!-- 1 Baris Transparansi Mesin -->
+          <div id="eval-transparency" class="px-md py-sm rounded-DEFAULT bg-light-secondary-container/40 dark:bg-dark-secondary-container/30 border border-light-secondary dark:border-dark-secondary flex items-center gap-sm">
+            <span id="eval-icon" class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">check_circle</span>
+            <span id="eval-line" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              ✓ Refleks (3,2 dtk) • Naik ke Box 3 → Ditagih lagi 7 hari lagi
+            </span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- VIEW B: Mode Bedah Mini (Saat Leech Detector Aktif: lapse_count >= 3) -->
+      <div id="view-leech" class="hidden flex-col gap-lg">
+        <article class="rounded-lg border border-amber-200 dark:border-dark-tertiary-container bg-light-tertiary-container/35 dark:bg-dark-tertiary-container/25 p-xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[20px] text-light-on-tertiary-container dark:text-dark-on-tertiary-container" aria-hidden="true">lightbulb</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
+                Pola yang Sering Kepeleset (3x)
+              </h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Bandel</span>
+          </div>
+
+          <!-- Kontras Visual 2 Kolom Mini -->
+          <div class="grid grid-cols-1 gap-sm">
+            <div class="p-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error uppercase tracking-wider">Yang Sering Ketuker</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through">
+                „Woher kommst Sie?“
+              </p>
+            </div>
+
+            <div class="p-md rounded-md border border-light-secondary dark:border-dark-secondary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wider">Kunci Logikanya</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
+                Lawan bicara <strong class="font-semibold">Sie</strong> (formal) selalu pakai akhiran <span class="font-mono text-mono-sm px-xs rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">-en</span> → Woher komm<strong class="underline decoration-light-secondary dark:decoration-dark-secondary">en</strong> Sie?
+              </p>
+            </div>
+          </div>
+
+          <button id="leech-back-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Oke kebayang, tes ulang sekarang</span>
+          </button>
+        </article>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Mode Focus vs Mode Bedah Mini switcher
+      const btnFocus = document.getElementById('btn-mode-focus');
+      const btnLeech = document.getElementById('btn-mode-leech');
+      const viewFocus = document.getElementById('view-focus');
+      const viewLeech = document.getElementById('view-leech');
+      const leechBackBtn = document.getElementById('leech-back-btn');
+
+      function showFocus() {
+        if (viewFocus) { viewFocus.classList.remove('hidden'); viewFocus.classList.add('flex'); }
+        if (viewLeech) { viewLeech.classList.add('hidden'); viewLeech.classList.remove('flex'); }
+        if (btnFocus) btnFocus.className = 'py-sm px-sm rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-label text-label-sm text-center';
+        if (btnLeech) btnLeech.className = 'py-sm px-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-center';
+      }
+
+      function showLeech() {
+        if (viewLeech) { viewLeech.classList.remove('hidden'); viewLeech.classList.add('flex'); }
+        if (viewFocus) { viewFocus.classList.add('hidden'); viewFocus.classList.remove('flex'); }
+        if (btnLeech) btnLeech.className = 'py-sm px-sm rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm font-label text-label-sm text-center';
+        if (btnFocus) btnFocus.className = 'py-sm px-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-center';
+      }
+
+      if (btnFocus) btnFocus.addEventListener('click', showFocus);
+      if (btnLeech) btnLeech.addEventListener('click', showLeech);
+      if (leechBackBtn) leechBackBtn.addEventListener('click', showFocus);
+
+      // Eval simulator (Hijau / Kuning / Merah)
+      const evalStates = {
+        green: {
+          ring: 'p-sm rounded-full border-4 border-light-secondary dark:border-dark-secondary transition-colors duration-surface-enter ease-surface-enter',
+          transcript: '„Woher kommen Sie?“',
+          boxClass: 'px-md py-sm rounded-DEFAULT bg-light-secondary-container/40 dark:bg-dark-secondary-container/30 border border-light-secondary dark:border-dark-secondary flex items-center gap-sm',
+          icon: 'check_circle',
+          iconClass: 'material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary shrink-0',
+          line: '✓ Refleks (3,2 dtk) • Naik ke Box 3 → Ditagih lagi 7 hari lagi'
+        },
+        yellow: {
+          ring: 'p-sm rounded-full border-4 border-amber-700 dark:border-dark-tertiary transition-colors duration-surface-enter ease-surface-enter',
+          transcript: '„Woher kommen Sie?“',
+          boxClass: 'px-md py-sm rounded-DEFAULT bg-light-tertiary-container/45 dark:bg-dark-tertiary-container/30 border border-amber-200 dark:border-dark-tertiary-container flex items-center gap-sm',
+          icon: 'schedule',
+          iconClass: 'material-symbols-outlined text-[18px] text-light-on-tertiary-container dark:text-dark-on-tertiary-container shrink-0',
+          line: '~ Benar tapi mikir (6,8 dtk) • Tetap di Box 2 → Ulang sekali lagi nanti'
+        },
+        red: {
+          ring: 'p-sm rounded-full border-4 border-light-outline-variant dark:border-dark-outline-variant opacity-75 transition-colors duration-surface-enter ease-surface-enter',
+          transcript: '„Woher <span class="line-through text-light-error dark:text-dark-error">kommst</span> <strong class="text-light-secondary dark:text-dark-secondary">kommen</strong> Sie?“',
+          boxClass: 'px-md py-sm rounded-DEFAULT bg-light-error-container/45 dark:bg-dark-error-container/30 border border-light-error dark:border-dark-error flex items-center gap-sm',
+          icon: 'error',
+          iconClass: 'material-symbols-outlined text-[18px] text-light-error dark:text-dark-error shrink-0',
+          line: '✕ Salah konjugasi • Turun ke Box 1 → Muncul lagi 3 giliran lagi'
+        }
+      };
+
+      const timerRing = document.getElementById('timer-ring');
+      const evalTranscript = document.getElementById('eval-transcript');
+      const evalTransparency = document.getElementById('eval-transparency');
+      const evalIcon = document.getElementById('eval-icon');
+      const evalLine = document.getElementById('eval-line');
+
+      document.querySelectorAll('.eval-sim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const s = evalStates[btn.getAttribute('data-eval')];
+          if (!s) return;
+          if (timerRing) timerRing.className = s.ring;
+          if (evalTranscript) evalTranscript.innerHTML = s.transcript;
+          if (evalTransparency) evalTransparency.className = s.boxClass;
+          if (evalIcon) {
+            evalIcon.textContent = s.icon;
+            evalIcon.className = s.iconClass;
+          }
+          if (evalLine) evalLine.textContent = s.line;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

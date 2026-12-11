@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="id" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentor AI — Live Conversation &amp; Tanya Materi (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'indigo-accent': '#3730A3',
+        'slate-ink': '#1E293B',
+        'sage-50': '#F2F7F4',
+        'sage-200': '#C5DFCE',
+        'sage-600': '#39684C',
+        'sage-800': '#214F36',
+        'amber-50': '#FFFBEB',
+        'amber-200': '#FDE68A',
+        'amber-700': '#B45309',
+        'amber-900': '#78350F',
+        'light-primary': '#3730A3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#312E81',
+        'light-secondary': '#39684C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F3EC',
+        'light-on-secondary-container': '#214F36',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F8',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F9F9F8',
+        'light-surface-dim': '#F3F2EF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EFEFED',
+        'light-surface-container-high': '#EAEAE7',
+        'light-surface-container-highest': '#E5E7EB',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#C7D2FE',
+        'dark-primary': '#A5B4FC',
+        'dark-on-primary': '#1E1B4B',
+        'dark-primary-container': '#312E81',
+        'dark-on-primary-container': '#E0E7FF',
+        'dark-secondary': '#86EFAC',
+        'dark-on-secondary': '#064E3B',
+        'dark-secondary-container': '#1B3B2B',
+        'dark-on-secondary-container': '#BBF7D0',
+        'dark-tertiary': '#FCD34D',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#45270A',
+        'dark-on-tertiary-container': '#FDE68A',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111214',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111214',
+        'dark-surface-dim': '#0D0E10',
+        'dark-surface-bright': '#1E2024',
+        'dark-surface-container-lowest': '#18191C',
+        'dark-surface-container-low': '#1E2024',
+        'dark-surface-container': '#24262B',
+        'dark-surface-container-high': '#2C2E34',
+        'dark-surface-container-highest': '#363840',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#24262B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#2C2E34',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#3730A3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top App Bar (Shell parity with BankKalimatMobile & PetaMateriMobile) -->
+    <header class="sticky top-0 z-20 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex flex-col min-w-0">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Mentor AI</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Konteks: Bab 1 • Guten Tag!</span>
+      </div>
+
+      <button id="theme-toggle-btn" type="button" aria-label="Ubah mode tampilan" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+        <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Mode Switcher: Live Conversation vs Tanya Materi -->
+      <div role="tablist" aria-label="Mode Mentor AI" class="grid grid-cols-2 p-xs rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+        <button id="tab-live" type="button" role="tab" aria-selected="true" class="py-sm px-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-bright text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+          Live Conversation
+        </button>
+        <button id="tab-tanya" type="button" role="tab" aria-selected="false" class="py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+          Tanya Materi
+        </button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- PANEL 1: LIVE CONVERSATION (LATIHAN NGOBROL) -->
+      <!-- ========================================== -->
+      <section id="panel-live" aria-label="Live Conversation" class="flex flex-col gap-lg">
+
+        <!-- Live Voice Session Card -->
+        <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary shrink-0"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lukas • Partner A1</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Topik: Kenalan &amp; Asal Negara</span>
+            </div>
+          </div>
+
+          <button id="speed-toggle-btn" type="button" class="px-sm py-xs rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums shrink-0">
+            1.0x
+          </button>
+        </div>
+
+        <!-- Conversation Thread -->
+        <div class="flex flex-col gap-md">
+
+          <!-- AI Turn 1 -->
+          <article class="flex flex-col gap-xs max-w-[90%]">
+            <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg flex flex-col gap-sm">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+                „Hallo! Ich bin Lukas. Wie heißen Sie und woher kommen Sie?“
+              </p>
+              <p id="arti-1" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant text-pretty">
+                Halo! Saya Lukas. Siapa nama Anda dan dari mana asal Anda?
+              </p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  <span>Putar</span>
+                </button>
+                <button type="button" id="toggle-arti-1" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  Lihat arti
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- User Turn 1 -->
+          <article class="flex flex-col items-end gap-xs self-end max-w-[90%]">
+            <div class="rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary p-lg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                „Hallo Lukas! Ich heiße Basong. Ich komme aus Indonesien.“
+              </p>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-light-secondary dark:text-dark-secondary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span>Posisi kata kerja &amp; konjugasi tepat</span>
+            </span>
+          </article>
+
+          <!-- AI Turn 2 -->
+          <article class="flex flex-col gap-xs max-w-[90%]">
+            <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg flex flex-col gap-sm">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+                „Schön! Sprechen Sie auch Englisch, oder nur Indonesisch und Deutsch?“
+              </p>
+              <div class="flex items-center justify-between gap-sm pt-xs">
+                <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  <span>Putar</span>
+                </button>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Giliran kamu</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Gentle Reply Nudges -->
+          <div class="flex flex-col gap-xs pt-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bisa coba jawab pakai pola ini:</span>
+            <div class="flex flex-wrap gap-xs">
+              <button type="button" class="nudge-chip px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-left">
+                „Ich spreche Indonesisch und ein bisschen Deutsch.“
+              </button>
+              <button type="button" class="nudge-chip px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-left">
+                „Ja, ich spreche auch Englisch.“
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- PANEL 2: TANYA MATERI (GRAMMAR & KONSEP)   -->
+      <!-- ========================================== -->
+      <section id="panel-tanya" aria-label="Tanya Materi" class="hidden flex-col gap-lg">
+
+        <!-- Quick Topic Prompts -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Pertanyaan Populer Bab 1</span>
+          <div class="flex flex-wrap gap-xs">
+            <button type="button" class="px-md py-xs rounded-full border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container">
+              Kenapa verb selalu posisi 2?
+            </button>
+            <button type="button" class="px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              Bedanya Sie dan du?
+            </button>
+            <button type="button" class="px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              Konjugasi sprechen?
+            </button>
+          </div>
+        </div>
+
+        <!-- User Question -->
+        <article class="flex flex-col items-end gap-xs self-end max-w-[90%]">
+          <div class="rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary p-lg">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Kenapa „Woher kommen Sie?“ bukan „Woher Sie kommen?“?
+            </p>
+          </div>
+        </article>
+
+        <!-- Mentor Structured Explanation -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg flex flex-col gap-md">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Aturan Emas: Kata Kerja Selalu Posisi 2</span>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Dalam bahasa Jerman, baik kalimat berita maupun kalimat tanya pakai kata tanya (<strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">W-Fragen</strong>), kata kerja terkonjugasi wajib duduk di <strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">slot ke-2</strong>.
+          </p>
+
+          <!-- Contrast Box -->
+          <div class="rounded-DEFAULT border border-amber-200 dark:border-dark-tertiary-container bg-light-tertiary-container/50 dark:bg-dark-tertiary-container/35 p-md flex flex-col gap-xs">
+            <div class="grid grid-cols-3 gap-xs text-center font-mono text-mono-sm text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
+              <span class="py-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container">1. Woher</span>
+              <span class="py-xs rounded-sm bg-light-tertiary-container dark:bg-dark-tertiary-container font-semibold">2. kommen</span>
+              <span class="py-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container">3. Sie?</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty pt-xs">
+              Karena <strong class="font-semibold">Woher</strong> sudah mengisi slot 1, maka <strong class="font-semibold">kommen</strong> langsung menempati slot 2, dan <strong class="font-semibold">Sie</strong> geser ke slot 3.
+            </p>
+          </div>
+
+          <button type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+            <span>Coba tes 1 contoh soal</span>
+          </button>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Docked Chat & Live Voice Input Bar (above Bottom Nav) -->
+    <div class="fixed bottom-16 inset-x-0 z-20 max-w-md mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-lg py-sm flex items-center gap-sm">
+      <input id="mentor-input" type="text" placeholder="Ketik Jerman/Indo atau tahan mic..." aria-label="Pesan ke Mentor AI" class="flex-1 min-w-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-md py-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+      <button id="mic-btn" type="button" aria-label="Bicara langsung dengan Mentor AI" class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+      </button>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (Shell parity with BankKalimatMobile & PetaMateriMobile) -->
+    <nav aria-label="Navigasi mobile" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-xs py-xs grid grid-cols-5 items-center">
+      <a href="#dashboard" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#peta-materi" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Materi</span>
+      </a>
+      <a href="#bank-kalimat" class="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_agenda</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kalimat</span>
+      </a>
+      <a href="#review-harian" class="relative flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history_edu</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Review</span>
+        <span class="absolute top-0.5 right-3 inline-flex items-center justify-center min-w-4 h-4 px-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm">8</span>
+      </a>
+      <a href="#mentor-ai" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mentor</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Mode switcher: Live Conversation vs Tanya Materi
+      const tabLive = document.getElementById('tab-live');
+      const tabTanya = document.getElementById('tab-tanya');
+      const panelLive = document.getElementById('panel-live');
+      const panelTanya = document.getElementById('panel-tanya');
+
+      function setMode(mode) {
+        if (mode === 'live') {
+          tabLive.setAttribute('aria-selected', 'true');
+          tabTanya.setAttribute('aria-selected', 'false');
+          tabLive.className = 'py-sm px-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-bright text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+          tabTanya.className = 'py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change';
+          panelLive.classList.remove('hidden');
+          panelLive.classList.add('flex');
+          panelTanya.classList.add('hidden');
+          panelTanya.classList.remove('flex');
+        } else {
+          tabTanya.setAttribute('aria-selected', 'true');
+          tabLive.setAttribute('aria-selected', 'false');
+          tabTanya.className = 'py-sm px-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-bright text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+          tabLive.className = 'py-sm px-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change';
+          panelTanya.classList.remove('hidden');
+          panelTanya.classList.add('flex');
+          panelLive.classList.add('hidden');
+          panelLive.classList.remove('flex');
+        }
+      }
+
+      if (tabLive && tabTanya) {
+        tabLive.addEventListener('click', function () { setMode('live'); });
+        tabTanya.addEventListener('click', function () { setMode('tanya'); });
+      }
+
+      // Toggle translation
+      const toggleArti = document.getElementById('toggle-arti-1');
+      const arti1 = document.getElementById('arti-1');
+      if (toggleArti && arti1) {
+        toggleArti.addEventListener('click', function () {
+          const hidden = arti1.classList.toggle('hidden');
+          toggleArti.textContent = hidden ? 'Lihat arti' : 'Sembunyikan arti';
+        });
+      }
+
+      // Speed toggle (1.0x / 0.8x)
+      const speedBtn = document.getElementById('speed-toggle-btn');
+      if (speedBtn) {
+        speedBtn.addEventListener('click', function () {
+          speedBtn.textContent = speedBtn.textContent.trim() === '1.0x' ? '0.8x' : '1.0x';
+        });
+      }
+
+      // Nudge chip fills input
+      const mentorInput = document.getElementById('mentor-input');
+      document.querySelectorAll('.nudge-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (mentorInput) {
+            mentorInput.value = chip.textContent.trim().replace(/^[„"]|[“"]$/g, '');
+            mentorInput.focus();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

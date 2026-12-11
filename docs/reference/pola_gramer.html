@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="id" class><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage 1: Pattern Injection — LernRaum A1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'indigo-accent': '#3730A3',
+        'slate-ink': '#1E293B',
+        'sage-50': '#F2F7F4',
+        'sage-200': '#C5DFCE',
+        'sage-600': '#39684C',
+        'sage-800': '#214F36',
+        'amber-50': '#FFFBEB',
+        'amber-200': '#FDE68A',
+        'amber-700': '#B45309',
+        'amber-900': '#78350F',
+        'light-primary': '#3730A3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#312E81',
+        'light-secondary': '#39684C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F3EC',
+        'light-on-secondary-container': '#214F36',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F8',
+        'light-on-background': '#1E293B',
+        'light-surface': '#F9F9F8',
+        'light-surface-dim': '#F3F2EF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EFEFED',
+        'light-surface-container-high': '#EAEAE7',
+        'light-surface-container-highest': '#E5E7EB',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#C7D2FE',
+        'dark-primary': '#A5B4FC',
+        'dark-on-primary': '#1E1B4B',
+        'dark-primary-container': '#312E81',
+        'dark-on-primary-container': '#E0E7FF',
+        'dark-secondary': '#86EFAC',
+        'dark-on-secondary': '#064E3B',
+        'dark-secondary-container': '#1B3B2B',
+        'dark-on-secondary-container': '#BBF7D0',
+        'dark-tertiary': '#FCD34D',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#45270A',
+        'dark-on-tertiary-container': '#FDE68A',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111214',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111214',
+        'dark-surface-dim': '#0D0E10',
+        'dark-surface-bright': '#1E2024',
+        'dark-surface-container-lowest': '#18191C',
+        'dark-surface-container-low': '#1E2024',
+        'dark-surface-container': '#24262B',
+        'dark-surface-container-high': '#2C2E34',
+        'dark-surface-container-highest': '#363840',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#24262B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#2C2E34',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#3730A3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95">
+      <div class="px-lg py-md flex items-center justify-between gap-sm">
+        <a href="#bab-1" aria-label="Kembali ke Bab 1" class="inline-flex items-center gap-xs px-sm py-xs -ml-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Bab 1</span>
+        </a>
+
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Stage 1 • Kalibrasi Logika</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Blok 1A • Soal 3 / 7</span>
+        </div>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Ubah mode tampilan" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1 bg-light-surface-container dark:bg-dark-surface-container">
+        <div class="h-full w-1/3 bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter ease-surface-enter"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Micro-Chunks Selector: Blok 1A -> 1B -> 1C -->
+      <section aria-label="Pecahan aturan grammar (Micro-Chunks)">
+        <div class="grid grid-cols-3 gap-xs p-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" data-blok="1A" class="blok-tab py-sm px-xs rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm block">1A • Posisi V2</span>
+          </button>
+          <button type="button" data-blok="1B" class="blok-tab py-sm px-xs rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm block">1B • Konjugasi</span>
+          </button>
+          <button type="button" data-blok="1C" class="blok-tab py-sm px-xs rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm block">1C • sein/sprech.</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 1 Aturan Inti + 3 Contoh Kontras (Termasuk Jebakan Khas Indonesia) -->
+      <section aria-labelledby="rule-title">
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Blok 1A • Aturan Inti</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1 / 3 Blok</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <h1 id="rule-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              Hukum Posisi Kata Kerja ke-2 (V2)
+            </h1>
+            <p id="rule-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Apa pun kata di posisi pertama (subjek, kata tanya, atau tempat), kata kerja utama <strong class="text-light-on-surface dark:text-dark-on-surface font-semibold">wajib mengunci posisi ke-2</strong>.
+            </p>
+          </div>
+
+          <!-- 3 Contoh Kontras -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">3 Contoh Kontras</span>
+
+            <!-- Contrast 1: Normal -->
+            <div class="px-md py-sm rounded-DEFAULT bg-light-secondary-container/35 dark:bg-dark-secondary-container/25 border border-light-secondary-container dark:border-dark-secondary-container flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">1. Ich <strong class="underline decoration-light-secondary dark:decoration-dark-secondary">komme</strong> aus Jakarta.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">✓ Normal</span>
+            </div>
+
+            <!-- Contrast 2: Inversion -->
+            <div class="px-md py-sm rounded-DEFAULT bg-light-secondary-container/35 dark:bg-dark-secondary-container/25 border border-light-secondary-container dark:border-dark-secondary-container flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">2. Aus Jakarta <strong class="underline decoration-light-secondary dark:decoration-dark-secondary">komme</strong> ich.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">✓ Tetap V2</span>
+            </div>
+
+            <!-- Contrast 3: Jebakan Indo -->
+            <div class="px-md py-sm rounded-DEFAULT bg-light-tertiary-container/45 dark:bg-dark-tertiary-container/30 border border-amber-200 dark:border-dark-tertiary-container flex items-center justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">3. Woher <span class="line-through text-light-error dark:text-dark-error">du kommst</span>?</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary-container dark:text-dark-on-tertiary-container shrink-0">✗ Jebakan Indo</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Syarat Lulus Stage 1: 4 Soal Terakhir Berturut-turut -->
+      <section aria-label="Syarat Lulus Blok" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-lg py-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Syarat Lulus Blok (100% Akurasi)</span>
+          <span id="streak-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">2 / 4 soal berturut-turut benar</span>
+        </div>
+        <div id="streak-dots" class="flex items-center gap-xs shrink-0" aria-label="2 dari 4 berturut-turut">
+          <span class="w-4 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+          <span class="w-4 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+          <span class="w-4 h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+          <span class="w-4 h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+        </div>
+      </section>
+
+      <!-- Diagnostik 3 Tipe Variasi (Error Spotting, Scramble, Kontras Konteks) -->
+      <section aria-labelledby="diag-title" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="diag-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            Uji Diagnostik (6–8 Soal)
+          </h2>
+          <div class="flex items-center gap-xs">
+            <button type="button" data-qtype="error" class="qtype-tab px-sm py-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">1. Error</button>
+            <button type="button" data-qtype="scramble" class="qtype-tab px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">2. Rakit</button>
+            <button type="button" data-qtype="context" class="qtype-tab px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">3. du/Sie</button>
+          </div>
+        </div>
+
+        <!-- Tipe 1: Error Spotting -->
+        <article id="panel-q-error" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Tipe 1 • Error Spotting</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ketuk bagian yang salah</span>
+          </div>
+
+          <div class="p-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center gap-sm">
+            <button type="button" class="err-token px-md py-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-correct="false">Woher</button>
+            <button type="button" class="err-token px-md py-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-correct="true">du kommst</button>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">?</span>
+          </div>
+
+          <div id="err-feedback" class="hidden p-md rounded-DEFAULT border border-light-secondary dark:border-dark-secondary bg-light-secondary-container/35 dark:bg-dark-secondary-container/25 flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">Tepat! Perbaikan: „Woher kommst du?“</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Kata kerja kommst harus mendahului subjek du agar tetap di posisi ke-2.</span>
+          </div>
+        </article>
+
+        <!-- Tipe 2: Scramble / Rakit Urutan (Hidden by default) -->
+        <article id="panel-q-scramble" class="hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-xl flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Tipe 2 • Rakit Urutan V2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Susun kata di bawah</span>
+          </div>
+
+          <div id="scramble-slot" class="min-h-[48px] p-md rounded-md border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container flex flex-wrap items-center gap-xs">
+            <span id="scramble-placeholder" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ketuk kata acak untuk menyusun...</span>
+          </div>
+
+          <div class="flex flex-wrap gap-sm">
+            <button type="button" class="scramble-chip px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-md text-light-on-surface dark:text-dark-on-surface">aus</button>
+            <button type="button" class="scramble-chip px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-md text-light-on-surface dark:text-dark-on-surface">komme</button>
+            <button type="button" class="scramble-chip px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-md text-light-on-surface dark:text-dark-on-surface">ich</button>
+            <button type="button" class="scramble-chip px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Jakarta</button>
+          </div>
+        </article>
+
+        <!-- Tipe 3: Kontras Konteks du vs Sie (Hidden by default) -->
+        <article id="panel-q-context" class="hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-xl flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Tipe 3 • Kontras Konteks</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lawan bicara: Atasan</span>
+          </div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            Pilih bentuk yang tepat untuk menyapa direktur perusahaan:
+          </p>
+          <div class="flex flex-col gap-sm">
+            <button type="button" class="ctx-opt text-left px-lg py-md rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-ok="true">„Guten Tag! Wie heißen Sie?“</button>
+            <button type="button" class="ctx-opt text-left px-lg py-md rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-ok="false">„Hallo! Wie heißt du?“</button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Dock -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 px-lg py-md">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Selesaikan Blok 1A → Blok 1B</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Diagnostic type switcher
+      const qTabs = document.querySelectorAll('.qtype-tab');
+      const qPanels = {
+        error: document.getElementById('panel-q-error'),
+        scramble: document.getElementById('panel-q-scramble'),
+        context: document.getElementById('panel-q-context')
+      };
+
+      qTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-qtype');
+          qTabs.forEach(function (t) {
+            if (t === tab) {
+              t.className = 'qtype-tab px-sm py-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm';
+            } else {
+              t.className = 'qtype-tab px-sm py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+            }
+          });
+          Object.keys(qPanels).forEach(function (k) {
+            const p = qPanels[k];
+            if (!p) return;
+            if (k === key) {
+              p.classList.remove('hidden');
+              p.classList.add('flex');
+            } else {
+              p.classList.add('hidden');
+              p.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      // Error spotting interaction
+      const errFeedback = document.getElementById('err-feedback');
+      document.querySelectorAll('.err-token').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isCorrect = btn.getAttribute('data-correct') === 'true';
+          if (isCorrect) {
+            btn.classList.add('border-light-secondary', 'dark:border-dark-secondary', 'bg-light-secondary-container', 'dark:bg-dark-secondary-container');
+            if (errFeedback) {
+              errFeedback.classList.remove('hidden');
+              errFeedback.classList.add('flex');
+            }
+          } else {
+            btn.classList.add('border-light-error', 'dark:border-dark-error');
+          }
+        });
+      });
+
+      // Scramble chip interaction
+      const scrambleSlot = document.getElementById('scramble-slot');
+      const scramblePlaceholder = document.getElementById('scramble-placeholder');
+      document.querySelectorAll('.scramble-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (scramblePlaceholder) scramblePlaceholder.classList.add('hidden');
+          const tag = document.createElement('span');
+          tag.className = 'px-md py-xs rounded-DEFAULT bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md';
+          tag.textContent = chip.textContent;
+          if (scrambleSlot) scrambleSlot.appendChild(tag);
+          chip.disabled = true;
+          chip.classList.add('opacity-40');
+        });
+      });
+
+      // Context option interaction
+      document.querySelectorAll('.ctx-opt').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          const ok = opt.getAttribute('data-ok') === 'true';
+          if (ok) {
+            opt.classList.add('border-light-secondary', 'dark:border-dark-secondary', 'bg-light-secondary-container/40', 'dark:bg-dark-secondary-container/30');
+          } else {
+            opt.classList.add('border-light-error', 'dark:border-dark-error', 'bg-light-error-container/40', 'dark:bg-dark-error-container/30');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
