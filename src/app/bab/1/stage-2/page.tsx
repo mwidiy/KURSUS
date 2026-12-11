@@ -71,10 +71,11 @@ export default function Stage2Page() {
           setMeta(data.meta);
           setDisplayStreak(data.meta.current_streak ?? 0);
         }
-        const done =
-          Boolean(data.meta?.tier3_completed) ||
-          ((data.buckets ?? []).length === 12 &&
-            (data.buckets ?? []).every((b: Stage2BucketData) => b.mastery_score >= 3));
+        const done = Boolean(
+          data.meta?.tier1_completed &&
+            data.meta?.tier2_completed &&
+            data.meta?.tier3_completed
+        );
         setStage2Completed(done);
       }
       setAnswer("");
@@ -166,8 +167,13 @@ export default function Stage2Page() {
   };
 
   const framesAtCurrentTier = allBuckets.filter((b) => b.mastery_score >= tier).length;
-  const totalScoreSum = allBuckets.reduce((acc, b) => acc + Math.min(3, b.mastery_score), 0);
-  const progressPct = Math.round((totalScoreSum / 36) * 100);
+  const doneTiersCount =
+    (meta.tier1_completed ? 1 : 0) +
+    (meta.tier2_completed ? 1 : 0) +
+    (meta.tier3_completed ? 1 : 0);
+  const s2Points =
+    doneTiersCount >= 3 ? 9 : doneTiersCount * 3 + Math.min(3, displayStreak);
+  const progressPct = Math.min(100, Math.round((s2Points / 9) * 100));
 
   const frameNumberLabel =
     BAB1_CORE_FRAMES.find((f) => f.id === drill?.frameId)?.number ?? "Frame #01";
@@ -271,9 +277,10 @@ export default function Stage2Page() {
               <span className="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
                 Benar berturut-turut:{" "}
                 <strong className="font-semibold">{Math.min(3, displayStreak)} / 3</strong>{" "}
-                {displayStreak >= 3 && framesAtCurrentTier < 12
-                  ? "• Selesaikan sisa pola!"
-                  : ""}
+                {((tier === 1 && meta.tier1_completed) ||
+                  (tier === 2 && meta.tier2_completed) ||
+                  (tier === 3 && meta.tier3_completed)) &&
+                  "• Tier Lulus ✓"}
               </span>
             </div>
             <div className="flex items-center gap-xs shrink-0">
@@ -516,6 +523,35 @@ export default function Stage2Page() {
                     {submitting ? "Menilai dengan AI..." : "Periksa Jawaban"}
                   </span>
                 </button>
+              ) : stage2Completed ? (
+                <Link
+                  href="/bab/1/stage-3"
+                  className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary hover:opacity-95"
+                >
+                  <span className="font-label text-label-lg">
+                    Stage 2 Lulus! Lanjut ke Stage 3 →
+                  </span>
+                </Link>
+              ) : tier === 1 && meta.tier1_completed ? (
+                <button
+                  type="button"
+                  onClick={() => handleSelectTier(2)}
+                  className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary hover:opacity-95"
+                >
+                  <span className="font-label text-label-lg">
+                    Lanjut ke Tier 2: Blind Trans. →
+                  </span>
+                </button>
+              ) : tier === 2 && meta.tier2_completed ? (
+                <button
+                  type="button"
+                  onClick={() => handleSelectTier(3)}
+                  className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary hover:opacity-95"
+                >
+                  <span className="font-label text-label-lg">
+                    Lanjut ke Tier 3: Twist &amp; Trap →
+                  </span>
+                </button>
               ) : (
                 <button
                   type="button"
@@ -538,7 +574,7 @@ export default function Stage2Page() {
             className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary"
           >
             <span className="font-label text-label-lg">
-              12/12 Pola Skor 3! Lanjut ke Stage 3
+              Stage 2 Lulus! Lanjut ke Stage 3
             </span>
             <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
           </Link>
@@ -568,10 +604,10 @@ export default function Stage2Page() {
           <>
             <div className="flex flex-col">
               <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Target Tier {tier} (12 Pola + Streak 3)
+                Target Lulus Tier {tier} (3 Benar Beruntun)
               </span>
               <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-                {framesAtCurrentTier} / 12 Pola • Streak {Math.min(3, displayStreak)}/3
+                Streak {Math.min(3, displayStreak)} / 3 • Tier {doneTiersCount}/3
               </span>
             </div>
             <div className="flex items-center gap-sm">

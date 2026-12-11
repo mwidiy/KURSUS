@@ -61,6 +61,7 @@ async function buildProgressPayload(profileId = DEFAULT_PROFILE_ID) {
   const percentages = computeStagePercentages({
     blocks: stage1Blocks ?? [],
     buckets: stage2Buckets ?? [],
+    stage2Meta,
     reps: stage3Reps ?? [],
     sessions: stage4Sessions ?? [],
   });

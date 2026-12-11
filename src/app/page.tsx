@@ -376,10 +376,13 @@ export default function DashboardPage() {
         <section aria-label="Status MVP Bab 1" className="grid grid-cols-2 gap-sm">
           <div className="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-md flex flex-col gap-xs">
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Mastery Bucket (Stage 2)
+              Tier Drill (Stage 2)
             </span>
             <span className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
-              {(progress?.stage2Buckets ?? []).filter((b) => b.mastery_score >= 3).length} / 12 Pola
+              {(progress?.stage2Meta?.tier1_completed ? 1 : 0) +
+                (progress?.stage2Meta?.tier2_completed ? 1 : 0) +
+                (progress?.stage2Meta?.tier3_completed ? 1 : 0)}{" "}
+              / 3 Tier Lulus
             </span>
           </div>
           <div className="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-md flex flex-col gap-xs">

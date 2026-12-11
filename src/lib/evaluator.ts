@@ -108,9 +108,17 @@ export interface Stage4SessionRow {
   status: string;
 }
 
+export interface Stage2MetaRow {
+  current_streak?: number;
+  tier1_completed?: boolean;
+  tier2_completed?: boolean;
+  tier3_completed?: boolean;
+}
+
 export function computeStagePercentages(params: {
   blocks: StageBlockRow[];
   buckets: Stage2BucketRow[];
+  stage2Meta?: Stage2MetaRow | null;
   reps: Stage3RepRow[];
   sessions: Stage4SessionRow[];
 }) {
@@ -120,9 +128,15 @@ export function computeStagePercentages(params: {
   }, 0);
   const stage1Pct = Math.round((s1Points / 12) * 100);
 
-  // Stage 2: 12 frames * 3 mastery = 36 points total
-  const s2Points = params.buckets.reduce((acc, b) => acc + Math.min(3, b.mastery_score), 0);
-  const stage2Pct = Math.round((s2Points / 36) * 100);
+  // Stage 2: 3 Tiers * 3 streak = 9 points total
+  const m = params.stage2Meta;
+  const doneTiers =
+    (m?.tier1_completed ? 1 : 0) +
+    (m?.tier2_completed ? 1 : 0) +
+    (m?.tier3_completed ? 1 : 0);
+  const s2Points =
+    doneTiers >= 3 ? 9 : doneTiers * 3 + Math.min(3, m?.current_streak ?? 0);
+  const stage2Pct = Math.min(100, Math.round((s2Points / 9) * 100));
 
   // Stage 3: 36 oral + 10 dictation = 46 total
   const s3Passed = params.reps.filter((r) => r.passed).length;

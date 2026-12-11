@@ -171,7 +171,6 @@ Jawaban user: ${trimmed}`,
       .order("frame_id");
 
     const framesAtTier = (allBuckets ?? []).filter((b) => b.mastery_score >= tier).length;
-    const allFramesAtTier = (allBuckets ?? []).length === 12 && framesAtTier === 12;
 
     let tier1Completed = Boolean(meta.tier1_completed);
     let tier2Completed = Boolean(meta.tier2_completed);
@@ -180,20 +179,24 @@ Jawaban user: ${trimmed}`,
     let storedStreak = nextStreak;
     let tierJustCompleted = false;
 
-    if (tier === 1 && !tier1Completed && allFramesAtTier && nextStreak >= 3) {
+    if (tier === 1 && !tier1Completed && nextStreak >= 3) {
       tier1Completed = true;
       nextActiveTier = Math.max(nextActiveTier, 2);
       storedStreak = 0; // Fresh 0/3 streak when moving to Tier 2
       tierJustCompleted = true;
-    } else if (tier === 2 && !tier2Completed && allFramesAtTier && nextStreak >= 3) {
+      feedbackTitle = "Tier 1 Lulus (3/3)! Tier 2 terbuka ✓";
+    } else if (tier === 2 && !tier2Completed && nextStreak >= 3) {
       tier2Completed = true;
       nextActiveTier = Math.max(nextActiveTier, 3);
       storedStreak = 0; // Fresh 0/3 streak when moving to Tier 3
       tierJustCompleted = true;
-    } else if (tier === 3 && !tier3Completed && allFramesAtTier && nextStreak >= 3) {
+      feedbackTitle = "Tier 2 Lulus (3/3)! Tier 3 terbuka ✓";
+    } else if (tier === 3 && !tier3Completed && nextStreak >= 3) {
       tier3Completed = true;
       nextActiveTier = 3;
+      storedStreak = 3;
       tierJustCompleted = true;
+      feedbackTitle = "Tier 3 Lulus (3/3)! Stage 3 terbuka ✓";
     }
 
     await supabase
@@ -209,9 +212,7 @@ Jawaban user: ${trimmed}`,
       .eq("profile_id", DEFAULT_PROFILE_ID);
 
     const masteredCount = (allBuckets ?? []).filter((b) => b.mastery_score >= 3).length;
-    const stage2Completed =
-      tier3Completed ||
-      ((allBuckets ?? []).length === 12 && (allBuckets ?? []).every((b) => b.mastery_score >= 3));
+    const stage2Completed = tier1Completed && tier2Completed && tier3Completed;
 
     if (stage2Completed) {
       const { data: ch } = await supabase
