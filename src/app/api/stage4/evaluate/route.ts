@@ -3,6 +3,9 @@ import { BAB1_STAGE4_SCENARIOS } from "@/data/bab1";
 import { callDeepSeekJSON } from "@/lib/deepseek";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
+
 interface Stage4EvalAI {
   missionsCompleted: Record<string, boolean>;
   grammarAccuracy: number;
@@ -74,7 +77,7 @@ Balas HANYA JSON:
         summaryId: "Sesi percakapan telah dievaluasi berdasarkan transkrip.",
         mistakes: [],
       },
-      { maxTokens: 1800, temperature: 0.2 }
+      { maxTokens: 900, temperature: 0.2 }
     );
 
     const missionsObj = aiEval.data.missionsCompleted ?? {};

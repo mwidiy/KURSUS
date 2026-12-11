@@ -2,11 +2,24 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+const AUTO_VOICE_KEY = "lernraum-auto-voice";
+
 let currentAudio: HTMLAudioElement | null = null;
+
+export function isAutoVoiceEnabled(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.localStorage.getItem(AUTO_VOICE_KEY) !== "false";
+}
+
+export function setAutoVoiceEnabled(enabled: boolean): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(AUTO_VOICE_KEY, enabled ? "true" : "false");
+}
 
 export function stopGermanAudio() {
   if (currentAudio) {
     currentAudio.pause();
+    currentAudio.src = "";
     currentAudio = null;
   }
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -14,11 +27,16 @@ export function stopGermanAudio() {
   }
 }
 
-export async function speakGerman(
+/**
+ * Mobile/iOS-Safari-safe German sentence TTS:
+ * Creates `new Audio(url)` and calls `.play()` synchronously inside the user gesture
+ * (no `await fetch()` before `.play()`), falling back to browser SpeechSynthesis `de-DE`.
+ */
+export function speakGerman(
   text: string,
   rate = 1.0,
   onEnd?: () => void
-): Promise<void> {
+): void {
   if (typeof window === "undefined") return;
   stopGermanAudio();
 
@@ -28,32 +46,63 @@ export async function speakGerman(
     return;
   }
 
-  // Try /api/tts first for consistent natural German voice
-  try {
-    const url = `/api/tts?text=${encodeURIComponent(cleanText)}&lang=de`;
-    const res = await fetch(url);
-    if (res.ok && res.headers.get("content-type")?.includes("audio")) {
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const audio = new Audio(blobUrl);
-      audio.playbackRate = rate;
-      currentAudio = audio;
-      audio.onended = () => {
-        URL.revokeObjectURL(blobUrl);
-        onEnd?.();
-      };
-      audio.onerror = () => {
-        URL.revokeObjectURL(blobUrl);
-        fallbackWebSpeech(cleanText, rate, onEnd);
-      };
-      await audio.play();
+  const url = `/api/tts?text=${encodeURIComponent(cleanText)}&lang=de`;
+  const audio = new Audio(url);
+  audio.playbackRate = rate;
+  currentAudio = audio;
+
+  let settled = false;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    onEnd?.();
+  };
+
+  const triggerFallback = () => {
+    if (settled) return;
+    settled = true;
+    if (currentAudio === audio) currentAudio = null;
+    fallbackWebSpeech(cleanText, rate, onEnd);
+  };
+
+  audio.onended = finish;
+  audio.onerror = triggerFallback;
+
+  const playPromise = audio.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => {
+      triggerFallback();
+    });
+  }
+}
+
+/**
+ * Low-latency German word/chunk pronunciation for Duolingo-style word tile taps.
+ * Uses native `de-DE` SpeechSynthesis immediately if available (0ms network delay),
+ * or falls back to direct `/api/tts` Audio stream.
+ */
+export function speakGermanWord(word: string): void {
+  if (typeof window === "undefined") return;
+  if (!isAutoVoiceEnabled()) return;
+
+  const clean = word.replace(/[„“"?.!,;:()]/g, "").trim();
+  if (!clean) return;
+
+  if ("speechSynthesis" in window) {
+    const voices = window.speechSynthesis.getVoices();
+    const deVoice = voices.find((v) => v.lang.toLowerCase().startsWith("de"));
+    if (deVoice) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "de-DE";
+      utter.voice = deVoice;
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
       return;
     }
-  } catch {
-    // Fall back to browser SpeechSynthesis below
   }
 
-  fallbackWebSpeech(cleanText, rate, onEnd);
+  speakGerman(clean, 1.0);
 }
 
 function fallbackWebSpeech(text: string, rate: number, onEnd?: () => void) {

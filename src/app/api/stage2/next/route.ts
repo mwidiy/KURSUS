@@ -3,6 +3,8 @@ import { BAB1_DRILL_BANK } from "@/data/bab1";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
 
 export async function GET(req: NextRequest) {
   try {

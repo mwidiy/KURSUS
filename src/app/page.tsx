@@ -7,6 +7,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { QuickSearchModal } from "@/components/QuickSearchModal";
 import { PatternSummaryModal } from "@/components/PatternSummaryModal";
 import { TestingSettingsModal } from "@/components/TestingSettingsModal";
+import { isSfxEnabled, playTap, setSfxEnabled } from "@/lib/sfx";
 import { ProgressPayload } from "@/types/progress";
 
 function formatCountdown(seconds: number): string {
@@ -24,6 +25,11 @@ export default function DashboardPage() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [countdown, setCountdown] = useState(0);
+  const [sfxOn, setSfxOn] = useState(true);
+
+  useEffect(() => {
+    setSfxOn(isSfxEnabled());
+  }, []);
 
   const loadProgress = async () => {
     try {
@@ -141,7 +147,26 @@ export default function DashboardPage() {
 
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
+            onClick={() => {
+              const next = !sfxOn;
+              setSfxOn(next);
+              setSfxEnabled(next);
+              if (next) playTap();
+            }}
+            aria-label={sfxOn ? "Matikan efek suara" : "Aktifkan efek suara"}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              {sfxOn ? "volume_up" : "volume_off"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              playTap();
+              setSearchOpen(true);
+            }}
             aria-label="Cari kalimat inti atau aturan grammar"
             className="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change"
           >
@@ -152,7 +177,10 @@ export default function DashboardPage() {
 
           <button
             type="button"
-            onClick={() => setSettingsOpen(true)}
+            onClick={() => {
+              playTap();
+              setSettingsOpen(true);
+            }}
             aria-label="Pengaturan & Mode Testing"
             className="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change"
           >
@@ -163,7 +191,10 @@ export default function DashboardPage() {
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={() => {
+              playTap();
+              toggleTheme();
+            }}
             aria-label="Ubah mode tampilan terang atau gelap"
             className="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change"
           >
@@ -329,7 +360,10 @@ export default function DashboardPage() {
 
               <button
                 type="button"
-                onClick={() => setSummaryOpen(true)}
+                onClick={() => {
+                  playTap();
+                  setSummaryOpen(true);
+                }}
                 className="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change"
               >
                 <span className="font-label text-label-lg">Lihat Ringkasan Pola</span>

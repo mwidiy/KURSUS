@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { BAB1_STAGE4_SCENARIOS } from "@/data/bab1";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
+
 export async function POST(req: NextRequest) {
   try {
     await ensureBab1Seeded();

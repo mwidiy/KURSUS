@@ -65,7 +65,7 @@ export function QuickSearchModal({ open, onClose }: QuickSearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari Core Frame atau grammar..."
-            className="w-full bg-transparent border-0 focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant"
+            className="w-full bg-transparent border-0 focus:ring-0 font-body text-[16px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant"
           />
           <button
             type="button"

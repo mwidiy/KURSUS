@@ -4,6 +4,9 @@ import { callDeepSeekJSON } from "@/lib/deepseek";
 import { isDeterministicGermanMatch } from "@/lib/evaluator";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
+
 interface Stage2GradeAI {
   isCorrect: boolean;
   reason: string;
@@ -87,7 +90,7 @@ Jawaban user: ${trimmed}`,
             reason: `Belum tepat pada pola ${drill.grammarFocus}. Jawaban yang diharapkan: "${drill.expectedAnswer}".`,
             correctedSentence: drill.expectedAnswer,
           },
-          { maxTokens: 1200, temperature: 0.2 }
+          { maxTokens: 500, temperature: 0.2 }
         );
 
         isCorrect = Boolean(ai.data.isCorrect);

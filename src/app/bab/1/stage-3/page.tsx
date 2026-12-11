@@ -4,6 +4,15 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BAB1_CORE_FRAMES, BAB1_MINI_DICTATION } from "@/data/bab1";
 import { useTheme } from "@/components/ThemeProvider";
+import {
+  playCorrect,
+  playLevelComplete,
+  playMicStart,
+  playMicStop,
+  playTap,
+  playWrong,
+  playYellow,
+} from "@/lib/sfx";
 import { speakGerman, useGermanSpeechRecognition } from "@/lib/speech";
 import { ProgressPayload } from "@/types/progress";
 
@@ -154,6 +163,15 @@ export default function Stage3Page() {
         transcriptUsed: transcript,
         elapsedSec: responseMs ? responseMs / 1000 : undefined,
       });
+      if (data.allStage3Completed && data.passed) {
+        playLevelComplete();
+      } else if (data.zone === "green") {
+        playCorrect();
+      } else if (data.zone === "yellow") {
+        playYellow();
+      } else {
+        playWrong();
+      }
       setTriggerReadyAt(null);
       await loadProgress();
     } finally {
@@ -163,9 +181,11 @@ export default function Stage3Page() {
 
   const handleMicToggle = () => {
     if (speech.isListening) {
+      playMicStop();
       speech.stop();
       return;
     }
+    playMicStart();
     const startTs = triggerReadyAt ?? Date.now();
     speech.start((finalText) => {
       const elapsedMs = Date.now() - startTs;
@@ -257,6 +277,7 @@ export default function Stage3Page() {
                 role="tab"
                 aria-selected={mode === tab.key}
                 onClick={() => {
+                  playTap();
                   setMode(tab.key);
                   resetInteraction();
                 }}
@@ -346,9 +367,10 @@ export default function Stage3Page() {
                 {mode !== "dictation" && mode !== "audio_trigger" && (
                   <button
                     type="button"
-                    onClick={() =>
-                      setRegister((r) => (r === "formal" ? "casual" : "formal"))
-                    }
+                    onClick={() => {
+                      playTap();
+                      setRegister((r) => (r === "formal" ? "casual" : "formal"));
+                    }}
                     className="px-sm py-xs rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"
                   >
                     {register === "formal" ? "Sie" : "du"}
@@ -356,7 +378,10 @@ export default function Stage3Page() {
                 )}
                 <button
                   type="button"
-                  onClick={() => setSpeed((s) => (s === 1.0 ? 0.8 : 1.0))}
+                  onClick={() => {
+                    playTap();
+                    setSpeed((s) => (s === 1.0 ? 0.8 : 1.0));
+                  }}
                   className="px-sm py-xs rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
                 >
                   {speed === 1.0 ? "1.0x" : "0.8x"}
@@ -532,7 +557,7 @@ export default function Stage3Page() {
                       ? "Contoh: M-Ü-L-L-E-R atau MÜLLER"
                       : "Contoh: 0176 4829"
                   }
-                  className="w-full px-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md"
+                  className="w-full px-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-mono text-[16px]"
                 />
 
                 <div className="flex items-center gap-xs">
@@ -540,7 +565,10 @@ export default function Stage3Page() {
                     <button
                       key={ch}
                       type="button"
-                      onClick={() => setDictInput((p) => p + ch)}
+                      onClick={() => {
+                        playTap();
+                        setDictInput((p) => p + ch);
+                      }}
                       className="px-md py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm"
                     >
                       {ch}
@@ -597,7 +625,7 @@ export default function Stage3Page() {
                         ? "Transkrip suara / ketik manual jika mic tidak tersedia..."
                         : "Browser tidak dukung mic — ketik jawaban Jerman di sini..."
                     }
-                    className="flex-1 px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"
+                    className="flex-1 px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-[16px] text-light-on-surface dark:text-dark-on-surface"
                   />
                   <button
                     type="button"

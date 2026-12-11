@@ -3,6 +3,8 @@ import { BAB1_CORE_FRAMES, BAB1_MINI_DICTATION, BAB1_STAGE4_SCENARIOS } from "@/
 
 export const DEFAULT_PROFILE_ID = "00000000-0000-4000-8000-000000000001";
 
+const seededProfiles = new Set<string>();
+
 export function getSupabaseAdmin() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -15,7 +17,22 @@ export function getSupabaseAdmin() {
 }
 
 export async function ensureBab1Seeded(profileId = DEFAULT_PROFILE_ID) {
+  if (seededProfiles.has(profileId)) return;
+
   const supabase = getSupabaseAdmin();
+
+  // Fast-path: check if chapter 1 row already exists (1 query instead of 7)
+  const { data: fastChapter } = await supabase
+    .from("lr_chapter_progress")
+    .select("id")
+    .eq("profile_id", profileId)
+    .eq("chapter_number", 1)
+    .maybeSingle();
+
+  if (fastChapter) {
+    seededProfiles.add(profileId);
+    return;
+  }
 
   // 1. Ensure profile exists
   const { data: existingProfile } = await supabase
@@ -220,4 +237,6 @@ export async function ensureBab1Seeded(profileId = DEFAULT_PROFILE_ID) {
       .from("lr_stage4_sessions")
       .upsert(missingSessions, { onConflict: "profile_id,chapter_number,scenario" });
   }
+
+  seededProfiles.add(profileId);
 }

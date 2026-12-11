@@ -3,6 +3,9 @@ import { BAB1_STAGE4_SCENARIOS } from "@/data/bab1";
 import { callDeepSeekJSON } from "@/lib/deepseek";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
+
 interface RoleplayMessage {
   role: "ai" | "user";
   text: string;
@@ -130,7 +133,7 @@ ${transcriptStr}`,
         missionsCompleted: prevChecklist,
         curveballPassedNow: false,
       },
-      { maxTokens: 1500, temperature: 0.45 }
+      { maxTokens: 600, temperature: 0.45 }
     );
 
     const mergedChecklist: Record<string, boolean> = { ...prevChecklist };

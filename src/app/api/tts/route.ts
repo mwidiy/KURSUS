@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 15;
+
 export async function GET(req: NextRequest) {
   const text = req.nextUrl.searchParams.get("text")?.trim();
   const lang = req.nextUrl.searchParams.get("lang")?.trim() || "de";
@@ -19,6 +22,7 @@ export async function GET(req: NextRequest) {
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
         Referer: "https://translate.google.com/",
       },
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!upstream.ok) {

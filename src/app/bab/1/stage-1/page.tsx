@@ -4,6 +4,15 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BAB1_GRAMMAR_BLOCKS, BlockCode, Stage1Question } from "@/data/bab1";
 import { useTheme } from "@/components/ThemeProvider";
+import {
+  playChipPlace,
+  playChipUndo,
+  playCorrect,
+  playLevelComplete,
+  playTap,
+  playWrong,
+} from "@/lib/sfx";
+import { isAutoVoiceEnabled, speakGerman, speakGermanWord } from "@/lib/speech";
 import { ProgressPayload } from "@/types/progress";
 
 export default function Stage1Page() {
@@ -61,6 +70,7 @@ export default function Stage1Page() {
   };
 
   const handleSelectBlock = (code: BlockCode) => {
+    playTap();
     setActiveBlock(code);
     setQIndex(0);
     resetQuestionUI();
@@ -98,6 +108,20 @@ export default function Stage1Page() {
         explanation: data.explanation,
         tip: data.tip,
       });
+
+      if (data.blockCompleted && data.isCorrect) {
+        playLevelComplete();
+      } else if (data.isCorrect) {
+        playCorrect();
+      } else {
+        playWrong();
+      }
+
+      if (isAutoVoiceEnabled() && currentQuestion.expectedAnswer) {
+        setTimeout(() => {
+          speakGerman(currentQuestion.expectedAnswer);
+        }, data.isCorrect ? 380 : 550);
+      }
 
       const refreshed = await fetch("/api/progress", { cache: "no-store" });
       if (refreshed.ok) {
@@ -243,16 +267,24 @@ export default function Stage1Page() {
                 3 Contoh Kontras
               </span>
               {blockConfig.examples.map((ex, idx) => (
-                <div
+                <button
                   key={idx}
-                  className={`px-md py-sm rounded-DEFAULT border flex items-center justify-between gap-sm ${
+                  type="button"
+                  onClick={() => {
+                    playTap();
+                    speakGerman(ex.sentence.replace(/^\d+\.\s*/, ""));
+                  }}
+                  className={`w-full text-left px-md py-sm rounded-DEFAULT border flex items-center justify-between gap-sm hover:opacity-90 transition-opacity ${
                     ex.isTrap
                       ? "bg-light-tertiary-container/45 dark:bg-dark-tertiary-container/30 border-amber-200 dark:border-dark-tertiary-container"
                       : "bg-light-secondary-container/35 dark:bg-dark-secondary-container/25 border-light-secondary-container dark:border-dark-secondary-container"
                   }`}
                 >
-                  <span className="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
-                    {ex.sentence}
+                  <span className="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface flex items-center gap-xs">
+                    <span className="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary shrink-0">
+                      volume_up
+                    </span>
+                    <span>{ex.sentence}</span>
                   </span>
                   <span
                     className={`font-label text-label-sm shrink-0 ${
@@ -263,7 +295,7 @@ export default function Stage1Page() {
                   >
                     {ex.tag}
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           </article>
@@ -324,7 +356,11 @@ export default function Stage1Page() {
                         key={idx}
                         type="button"
                         disabled={Boolean(feedback)}
-                        onClick={() => setSelectedErrorIdx(idx)}
+                        onClick={() => {
+                          playTap();
+                          if (!/^[?.!,]+$/.test(tok)) speakGermanWord(tok);
+                          setSelectedErrorIdx(idx);
+                        }}
                         className={`px-md py-xs rounded-sm border font-title text-title-md transition-colors ${
                           isPicked
                             ? "border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"
@@ -347,7 +383,11 @@ export default function Stage1Page() {
                         <button
                           key={opt}
                           type="button"
-                          onClick={() => setSelectedFix(opt)}
+                          onClick={() => {
+                            playChipPlace(1);
+                            speakGermanWord(opt);
+                            setSelectedFix(opt);
+                          }}
                           className={`px-md py-xs rounded-DEFAULT border font-label text-label-md ${
                             selectedFix === opt
                               ? "border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
@@ -388,9 +428,10 @@ export default function Stage1Page() {
                         key={`${chipIdx}-${orderIdx}`}
                         type="button"
                         disabled={Boolean(feedback)}
-                        onClick={() =>
-                          setScramblePicked((prev) => prev.filter((_, i) => i !== orderIdx))
-                        }
+                        onClick={() => {
+                          playChipUndo();
+                          setScramblePicked((prev) => prev.filter((_, i) => i !== orderIdx));
+                        }}
                         className="px-md py-xs rounded-DEFAULT bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md"
                       >
                         {currentQuestion.chips?.[chipIdx]}
@@ -407,7 +448,11 @@ export default function Stage1Page() {
                         key={idx}
                         type="button"
                         disabled={used || Boolean(feedback)}
-                        onClick={() => setScramblePicked((prev) => [...prev, idx])}
+                        onClick={() => {
+                          playChipPlace(scramblePicked.length);
+                          if (!/^[?.!,]+$/.test(chip)) speakGermanWord(chip);
+                          setScramblePicked((prev) => [...prev, idx]);
+                        }}
                         className={`px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-md text-light-on-surface dark:text-dark-on-surface ${
                           used ? "opacity-40 cursor-not-allowed" : ""
                         }`}
@@ -422,7 +467,10 @@ export default function Stage1Page() {
                   <div className="flex gap-sm">
                     <button
                       type="button"
-                      onClick={() => setScramblePicked([])}
+                      onClick={() => {
+                        playChipUndo();
+                        setScramblePicked([]);
+                      }}
                       className="px-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
                     >
                       Reset
@@ -454,24 +502,37 @@ export default function Stage1Page() {
                 {(currentQuestion.options ?? []).map((opt) => {
                   const picked = selectedContextOpt === opt.text;
                   return (
-                    <button
-                      key={opt.text}
-                      type="button"
-                      disabled={Boolean(feedback) || submitting}
-                      onClick={() => {
-                        setSelectedContextOpt(opt.text);
-                        submitAnswer(opt.text, opt.isCorrect);
-                      }}
-                      className={`text-left px-lg py-md rounded-DEFAULT border font-body text-body-md transition-colors ${
-                        feedback && picked
-                          ? opt.isCorrect
-                            ? "border-light-secondary dark:border-dark-secondary bg-light-secondary-container/40 dark:bg-dark-secondary-container/30 text-light-on-surface dark:text-dark-on-surface"
-                            : "border-light-error dark:border-dark-error bg-light-error-container/40 dark:bg-dark-error-container/30 text-light-on-surface dark:text-dark-on-surface"
-                          : "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary"
-                      }`}
-                    >
-                      „{opt.text}“
-                    </button>
+                    <div key={opt.text} className="flex items-center gap-xs">
+                      <button
+                        type="button"
+                        disabled={Boolean(feedback) || submitting}
+                        onClick={() => {
+                          playTap();
+                          setSelectedContextOpt(opt.text);
+                          submitAnswer(opt.text, opt.isCorrect);
+                        }}
+                        className={`flex-1 text-left px-lg py-md rounded-DEFAULT border font-body text-body-md transition-colors ${
+                          feedback && picked
+                            ? opt.isCorrect
+                              ? "border-light-secondary dark:border-dark-secondary bg-light-secondary-container/40 dark:bg-dark-secondary-container/30 text-light-on-surface dark:text-dark-on-surface"
+                              : "border-light-error dark:border-dark-error bg-light-error-container/40 dark:bg-dark-error-container/30 text-light-on-surface dark:text-dark-on-surface"
+                            : "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-light-primary"
+                        }`}
+                      >
+                        „{opt.text}“
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Dengarkan ${opt.text}`}
+                        onClick={() => {
+                          playTap();
+                          speakGerman(opt.text);
+                        }}
+                        className="w-10 h-11 shrink-0 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary inline-flex items-center justify-center"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">volume_up</span>
+                      </button>
+                    </div>
                   );
                 })}
               </div>

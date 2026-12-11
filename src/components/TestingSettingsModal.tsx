@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ProgressPayload } from "@/types/progress";
+import { isSfxEnabled, playTap, setSfxEnabled } from "@/lib/sfx";
+import { isAutoVoiceEnabled, setAutoVoiceEnabled } from "@/lib/speech";
 
 interface TestingSettingsModalProps {
   open: boolean;
@@ -18,6 +20,13 @@ export function TestingSettingsModal({
 }: TestingSettingsModalProps) {
   const [nameInput, setNameInput] = useState(progress?.profile.display_name || "Basong");
   const [busy, setBusy] = useState(false);
+  const [sfxOn, setSfxOn] = useState(true);
+  const [autoVoiceOn, setAutoVoiceOn] = useState(true);
+
+  useEffect(() => {
+    setSfxOn(isSfxEnabled());
+    setAutoVoiceOn(isAutoVoiceEnabled());
+  }, [open]);
 
   if (!open || !progress) return null;
 
@@ -87,15 +96,75 @@ export function TestingSettingsModal({
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              className="flex-1 px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
+              className="flex-1 px-md py-sm rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-[16px] text-light-on-surface dark:text-dark-on-surface"
             />
             <button
               type="button"
               disabled={busy}
-              onClick={() => patchProgress({ display_name: nameInput })}
+              onClick={() => {
+                playTap();
+                patchProgress({ display_name: nameInput });
+              }}
               className="px-md py-sm rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm disabled:opacity-50"
             >
               Simpan
+            </button>
+          </div>
+        </div>
+
+        {/* Audio & Haptic Preferences */}
+        <div className="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-md flex flex-col gap-sm">
+          <div className="flex items-center justify-between gap-sm">
+            <div>
+              <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Efek Suara (SFX)
+              </p>
+              <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Suara pop, chime benar, &amp; getar HP saat latihan.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !sfxOn;
+                setSfxOn(next);
+                setSfxEnabled(next);
+                if (next) playTap();
+              }}
+              className={`px-md py-xs rounded-full font-label text-label-sm shrink-0 ${
+                sfxOn
+                  ? "bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary"
+                  : "border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              }`}
+            >
+              {sfxOn ? "ON" : "OFF"}
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-sm pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Suara Kata &amp; Kalimat Otomatis
+              </p>
+              <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Ucapkan kata Jerman saat memilih chip/cek jawaban.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !autoVoiceOn;
+                setAutoVoiceOn(next);
+                setAutoVoiceEnabled(next);
+                playTap();
+              }}
+              className={`px-md py-xs rounded-full font-label text-label-sm shrink-0 ${
+                autoVoiceOn
+                  ? "bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary"
+                  : "border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant"
+              }`}
+            >
+              {autoVoiceOn ? "ON" : "OFF"}
             </button>
           </div>
         </div>

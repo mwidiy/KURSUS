@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { playTap } from "@/lib/sfx";
 
 interface BottomNavProps {
   errorCount?: number;
@@ -11,6 +12,7 @@ export function BottomNav({ errorCount = 0 }: BottomNavProps) {
   const [toast, setToast] = useState<string | null>(null);
 
   const handlePhaseTwoClick = (label: string) => {
+    playTap();
     setToast(`Menu "${label}" disiapkan untuk fase berikutnya — sekarang fokus Bab 1 dulu ya!`);
     setTimeout(() => setToast(null), 2600);
   };

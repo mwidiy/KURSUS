@@ -4,6 +4,8 @@ import { computeStagePercentages } from "@/lib/evaluator";
 import { BAB1_STAGE4_SCENARIOS } from "@/data/bab1";
 
 export const dynamic = "force-dynamic";
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
 
 async function buildProgressPayload(profileId = DEFAULT_PROFILE_ID) {
   await ensureBab1Seeded(profileId);

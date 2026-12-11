@@ -4,6 +4,9 @@ import { callDeepSeekJSON } from "@/lib/deepseek";
 import { normalizeDictation, tokenSimilarityPercent } from "@/lib/evaluator";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
+
 interface Stage3EvalAI {
   passed: boolean;
   score: number;
@@ -109,7 +112,7 @@ Transkrip STT user: ${userText}`,
                   ? `Pelafalan cukup bersih (${simBoth}%).`
                   : `Terdeteksi "${userText}". Ulangi dengan ritme jelas sesuai audio (${frame.formal}).`,
             },
-            { maxTokens: 900, temperature: 0.2 }
+            { maxTokens: 450, temperature: 0.2 }
           );
           score = ai.data.score;
           passed = ai.data.passed;
@@ -136,7 +139,7 @@ Jawaban user: ${userText || "(kosong)"}`,
                 ? `Respon "${userText}" diterima.`
                 : "Tidak ada suara/jawaban terdeteksi.",
           },
-          { maxTokens: 1000, temperature: 0.25 }
+          { maxTokens: 450, temperature: 0.25 }
         );
 
         score = ai.data.score;

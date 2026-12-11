@@ -4,7 +4,16 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { BAB1_CORE_FRAMES, Stage2DrillItem } from "@/data/bab1";
 import { useTheme } from "@/components/ThemeProvider";
-import { speakGerman, useGermanSpeechRecognition } from "@/lib/speech";
+import {
+  playCorrect,
+  playLevelComplete,
+  playMicStart,
+  playMicStop,
+  playStreak,
+  playTap,
+  playWrong,
+} from "@/lib/sfx";
+import { isAutoVoiceEnabled, speakGerman, useGermanSpeechRecognition } from "@/lib/speech";
 import { Stage2BucketData } from "@/types/progress";
 
 export default function Stage2Page() {
@@ -68,11 +77,13 @@ export default function Stage2Page() {
   }, [speech.transcript]);
 
   const handleSelectTier = (nextTier: 1 | 2 | 3) => {
+    playTap();
     setTier(nextTier);
     loadNextDrill(nextTier, drill?.id);
   };
 
   const handleInsertChar = (ch: string) => {
+    playTap();
     setAnswer((prev) => prev + ch);
   };
 
@@ -98,6 +109,23 @@ export default function Stage2Page() {
         reason: data.feedbackReason,
         correctedSentence: data.correctedSentence,
       });
+
+      if (data.stage2Completed && data.isCorrect) {
+        playLevelComplete();
+      } else if (data.isCorrect && data.bucketScore >= 3) {
+        playStreak();
+      } else if (data.isCorrect) {
+        playCorrect();
+      } else {
+        playWrong();
+      }
+
+      const spokenTarget = data.correctedSentence || drill.expectedAnswer;
+      if (isAutoVoiceEnabled() && spokenTarget) {
+        setTimeout(() => {
+          speakGerman(spokenTarget);
+        }, data.isCorrect ? 380 : 550);
+      }
       setAllBuckets(data.buckets ?? []);
       setTotalInteractions(data.totalInteractions ?? totalInteractions + 1);
       setStage2Completed(Boolean(data.stage2Completed));
@@ -319,14 +347,19 @@ export default function Stage2Page() {
                     }}
                     placeholder="Ketik kalimat Jerman di sini..."
                     autoComplete="off"
-                    className="w-full pr-12 pl-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-lg focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+                    className="w-full pr-12 pl-lg py-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-[16px] focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
                   />
                   <button
                     type="button"
                     disabled={Boolean(feedback)}
                     onClick={() => {
-                      if (speech.isListening) speech.stop();
-                      else speech.start();
+                      if (speech.isListening) {
+                        playMicStop();
+                        speech.stop();
+                      } else {
+                        playMicStart();
+                        speech.start();
+                      }
                     }}
                     aria-label="Jawab dengan suara"
                     className={`absolute right-2 inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT transition-colors ${

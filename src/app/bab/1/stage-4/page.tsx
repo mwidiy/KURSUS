@@ -4,7 +4,21 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BAB1_STAGE4_SCENARIOS } from "@/data/bab1";
 import { useTheme } from "@/components/ThemeProvider";
-import { speakGerman, useGermanSpeechRecognition } from "@/lib/speech";
+import {
+  playCurveballAlert,
+  playLevelComplete,
+  playMessagePop,
+  playMicStart,
+  playMicStop,
+  playTap,
+  playWrong,
+} from "@/lib/sfx";
+import {
+  isAutoVoiceEnabled,
+  setAutoVoiceEnabled,
+  speakGerman,
+  useGermanSpeechRecognition,
+} from "@/lib/speech";
 import { ProgressPayload, Stage4SessionData } from "@/types/progress";
 
 function formatCountdown(seconds: number): string {
@@ -26,6 +40,11 @@ export default function Stage4Page() {
   const [countdown, setCountdown] = useState(0);
   const [evalModalOpen, setEvalModalOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [autoVoice, setAutoVoice] = useState(true);
+
+  useEffect(() => {
+    setAutoVoice(isAutoVoiceEnabled());
+  }, []);
 
   const loadProgress = async () => {
     const res = await fetch("/api/progress", { cache: "no-store" });
@@ -100,6 +119,20 @@ export default function Stage4Page() {
       setChatInput("");
       speech.reset();
       await loadProgress();
+
+      const lastMsg = Array.isArray(data.messages)
+        ? data.messages[data.messages.length - 1]
+        : null;
+      if (lastMsg?.role === "ai" && lastMsg.text) {
+        if (lastMsg.isCurveball) {
+          playCurveballAlert();
+        } else {
+          playMessagePop();
+        }
+        if (autoVoice) {
+          setTimeout(() => speakGerman(lastMsg.text), 260);
+        }
+      }
     } finally {
       setSending(false);
     }
@@ -121,6 +154,11 @@ export default function Stage4Page() {
       }
       await loadProgress();
       setEvalModalOpen(true);
+      if (data.evaluation?.passed) {
+        playLevelComplete();
+      } else {
+        playWrong();
+      }
     } finally {
       setEvaluating(false);
     }
@@ -235,7 +273,10 @@ export default function Stage4Page() {
                       role="tab"
                       type="button"
                       aria-selected={scenario === sc}
-                      onClick={() => setScenario(sc)}
+                      onClick={() => {
+                        playTap();
+                        setScenario(sc);
+                      }}
                       className={`px-sm py-sm rounded-DEFAULT text-center transition-colors ${
                         scenario === sc
                           ? "bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-sm"
@@ -400,12 +441,30 @@ export default function Stage4Page() {
             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Mode Ujian • Hint Dimatikan
             </span>
-            <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">
-              {activeSession?.grammar_accuracy !== null &&
-              activeSession?.grammar_accuracy !== undefined
-                ? `Akurasi terakhir: ${activeSession.grammar_accuracy}%`
-                : "Target: ≥ 85%"}
-            </span>
+            <div className="flex items-center gap-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !autoVoice;
+                  setAutoVoice(next);
+                  setAutoVoiceEnabled(next);
+                  playTap();
+                }}
+                className={`px-sm py-0.5 rounded-full font-label text-label-sm border ${
+                  autoVoice
+                    ? "border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"
+                    : "border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                }`}
+              >
+                {autoVoice ? "Suara AI: ON" : "Suara AI: OFF"}
+              </button>
+              <span className="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">
+                {activeSession?.grammar_accuracy !== null &&
+                activeSession?.grammar_accuracy !== undefined
+                  ? `${activeSession.grammar_accuracy}%`
+                  : "≥ 85%"}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-sm">
@@ -413,8 +472,13 @@ export default function Stage4Page() {
               type="button"
               disabled={sending}
               onClick={() => {
-                if (speech.isListening) speech.stop();
-                else speech.start();
+                if (speech.isListening) {
+                  playMicStop();
+                  speech.stop();
+                } else {
+                  playMicStart();
+                  speech.start();
+                }
               }}
               aria-label="Jawab dengan suara"
               className={`inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md transition-opacity ${
@@ -435,7 +499,7 @@ export default function Stage4Page() {
                 if (e.key === "Enter") handleSendMessage();
               }}
               placeholder="Balas dalam bahasa Jerman..."
-              className="flex-1 min-w-0 px-md py-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md"
+              className="flex-1 min-w-0 px-md py-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-[16px]"
             />
 
             <button

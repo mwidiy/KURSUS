@@ -41,9 +41,10 @@ export async function callDeepSeekRaw(
       model,
       stream: false,
       temperature: options?.temperature ?? 0.35,
-      max_tokens: options?.maxTokens ?? 2000,
+      max_tokens: options?.maxTokens ?? 700,
       messages,
     }),
+    signal: AbortSignal.timeout(45000),
   });
 
   if (!res.ok) {

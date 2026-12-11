@@ -3,6 +3,9 @@ import { callDeepSeekJSON } from "@/lib/deepseek";
 import { DEFAULT_PROFILE_ID, ensureBab1Seeded, getSupabaseAdmin } from "@/lib/supabase";
 import { BlockCode, QuestionType } from "@/data/bab1";
 
+export const preferredRegion = "sin1";
+export const maxDuration = 60;
+
 interface Stage1FeedbackAI {
   explanation: string;
   tip: string;
@@ -63,7 +66,7 @@ Jawaban benar: ${expectedAnswer}`,
             `Belum tepat. Bentuk yang benar adalah "${expectedAnswer}". Perhatikan posisi kata kerja ke-2 dan akhiran subjeknya.`,
           tip: "Cek dulu siapa subjeknya (ich/du/er/Sie), lalu kunci kata kerja di posisi ke-2.",
         },
-        { maxTokens: 900, temperature: 0.3 }
+        { maxTokens: 450, temperature: 0.3 }
       );
       explanation = aiRes.data.explanation;
       tip = aiRes.data.tip;
