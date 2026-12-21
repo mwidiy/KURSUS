@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { playTap } from "@/lib/sfx";
+import { FreeChatModal } from "@/components/FreeChatModal";
 
 interface BottomNavProps {
   errorCount?: number;
@@ -10,6 +11,7 @@ interface BottomNavProps {
 
 export function BottomNav({ errorCount = 0 }: BottomNavProps) {
   const [toast, setToast] = useState<string | null>(null);
+  const [freeChatOpen, setFreeChatOpen] = useState(false);
 
   const handlePhaseTwoClick = (label: string) => {
     playTap();
@@ -19,6 +21,8 @@ export function BottomNav({ errorCount = 0 }: BottomNavProps) {
 
   return (
     <>
+      <FreeChatModal open={freeChatOpen} onClose={() => setFreeChatOpen(false)} />
+
       {toast && (
         <div
           role="status"
@@ -85,13 +89,16 @@ export function BottomNav({ errorCount = 0 }: BottomNavProps) {
 
         <button
           type="button"
-          onClick={() => handlePhaseTwoClick("Mentor")}
+          onClick={() => {
+            playTap();
+            setFreeChatOpen(true);
+          }}
           className="flex flex-col items-center justify-center gap-xs py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
         >
           <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-            forum
+            headphones
           </span>
-          <span className="font-label text-label-sm">Mentor</span>
+          <span className="font-label text-label-sm">Ngobrol</span>
         </button>
       </nav>
     </>
