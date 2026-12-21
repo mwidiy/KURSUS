@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { speakGerman, stopGermanAudio, useGermanSpeechRecognition } from "@/lib/speech";
-
 interface Msg {
   role: "user" | "ai";
   text: string;
@@ -61,8 +60,8 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
         if (res.ok && data.reply) {
           const aiMsg: Msg = { role: "ai", text: data.reply };
           setMessages((prev) => [...prev, aiMsg]);
-          // Ucapkan langsung pakai Indonesian TTS (via /api/tts fallback ke SpeechSynthesis)
-          speakWithId(data.reply);
+          // Pakai Google TTS de-DE via /api/tts (sama persis dengan Stage 4)
+          speakGerman(data.reply, 1.0);
         }
       } catch {
         setMessages((prev) => [
@@ -75,19 +74,6 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
     },
     [messages, loading, speech]
   );
-
-  // TTS Indonesian: gunakan browser SpeechSynthesis langsung (lebih natural untuk ID)
-  const speakWithId = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "id-ID";
-    utter.rate = 1.05;
-    const voices = window.speechSynthesis.getVoices();
-    const idVoice = voices.find((v) => v.lang.toLowerCase().startsWith("id"));
-    if (idVoice) utter.voice = idVoice;
-    window.speechSynthesis.speak(utter);
-  };
 
   const handleMic = () => {
     if (speech.isListening) {
@@ -119,7 +105,7 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
               Ngobrol Bebas
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Bicara santai, topik bebas
+              Bicara Jerman bebas — kayak nelpon orang Jerman
             </p>
           </div>
         </div>
@@ -153,10 +139,10 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
               mic
             </span>
             <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Tekan tombol mic dan mulai ngobrol.
+              Tekan mic dan mulai bicara Jerman — topik bebas!
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-70">
-              Topik bebas — cerita, tanya, curhat, apapun!
+              AI akan balas seperti orang Jerman asli. Kalau bingung, ketik di bawah pakai Indonesia.
             </p>
           </div>
         )}
@@ -208,7 +194,7 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") sendMessage(inputText);
             }}
-            placeholder="Ketik kalau mau minta bantuan..."
+            placeholder="Ketik kalau mau minta bantuan (Indonesia OK)..."
             className="flex-1 px-md py-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-[16px]"
           />
           <button
