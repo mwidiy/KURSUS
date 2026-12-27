@@ -143,7 +143,7 @@ interface SpeechRecognitionEventLike {
   };
 }
 
-export function useGermanSpeechRecognition() {
+export function useGermanSpeechRecognition(defaultLang = "de-DE") {
   const [supported, setSupported] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState("");
@@ -162,7 +162,7 @@ export function useGermanSpeechRecognition() {
   }, []);
 
   const start = useCallback(
-    (onFinal?: (finalText: string, elapsedMs: number) => void) => {
+    (onFinal?: (finalText: string, elapsedMs: number) => void, langOverride?: string) => {
       if (typeof window === "undefined") return;
       const win = window as unknown as {
         SpeechRecognition?: new () => SpeechRecognitionLike;
@@ -181,7 +181,7 @@ export function useGermanSpeechRecognition() {
       }
 
       const rec = new ctor();
-      rec.lang = "de-DE";
+      rec.lang = langOverride ?? defaultLang;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
       rec.continuous = false;
