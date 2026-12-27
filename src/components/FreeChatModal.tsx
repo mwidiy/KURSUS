@@ -15,6 +15,11 @@ interface FreeChatModalProps {
 
 type Tab = "santai" | "ausbildung";
 
+/** Ucapkan teks dengan TTS Jerman */
+function speakDe(text: string) {
+  speakGerman(text, 1.0);
+}
+
 export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
   const [tab, setTab] = useState<Tab>("santai");
   const speech = useGermanSpeechRecognition();
@@ -30,7 +35,6 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
   const [cvSubmitted, setCvSubmitted] = useState(false);
 
   const [inputText, setInputText] = useState("");
-  const [showText, setShowText] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   // PTT state
@@ -53,29 +57,12 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
     }
   }, [open, speech]);
 
-  // Reset PTT when switching tabs
   useEffect(() => {
     speech.stop();
     setPttState("idle");
     setPendingText("");
     setInputText("");
   }, [tab]);
-
-  const speakWithId = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "id-ID";
-    utter.rate = 1.05;
-    const voices = window.speechSynthesis.getVoices();
-    const idVoice = voices.find((v) => v.lang.toLowerCase().startsWith("id"));
-    if (idVoice) utter.voice = idVoice;
-    window.speechSynthesis.speak(utter);
-  };
-
-  const speakDe = (text: string) => {
-    speakGerman(text, 1.0);
-  };
 
   const sendSantai = useCallback(
     async (text: string) => {
@@ -101,12 +88,12 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
         const data = await res.json();
         if (res.ok && data.reply) {
           setSantaiMessages((prev) => [...prev, { role: "ai", text: data.reply }]);
-          speakWithId(data.reply);
+          speakDe(data.reply);
         }
       } catch {
         setSantaiMessages((prev) => [
           ...prev,
-          { role: "ai", text: "Aduh, koneksinya putus sebentar. Coba lagi ya!" },
+          { role: "ai", text: "Entschuldigung, Verbindungsfehler. Bitte versuche es erneut!" },
         ]);
       } finally {
         setSantaiLoading(false);
@@ -165,18 +152,16 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
     [tab, sendSantai, sendAusbildung]
   );
 
-  // Push-to-talk: first tap = start mic, second tap = stop + send
   const handlePtt = () => {
     if (pttState === "idle") {
       setPendingText("");
       setPttState("recording");
-      const lang = tab === "ausbildung" ? "de-DE" : "id-ID";
+      const lang = tab === "ausbildung" ? "de-DE" : "de-DE"; // keduanya Jerman
       speech.start((finalText: string) => {
         setPendingText(finalText);
         setPttState("idle");
       }, lang);
     } else {
-      // Stop mic and send whatever was captured so far
       speech.stop();
       const textToSend = pendingText || speech.transcript;
       setPttState("idle");
@@ -206,33 +191,23 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
           </span>
           <div>
             <p className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
-              {isAusbildung ? "Simulasi Interview Ausbildung" : "Ngobrol Bebas"}
+              {isAusbildung ? "Simulasi Interview Ausbildung" : "Ngobrol Bahasa Jerman"}
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              {isAusbildung ? "Latihan interview profesional Jerman" : "Bicara santai, topik bebas"}
+              {isAusbildung
+                ? "Latihan interview profesional Jerman"
+                : "Percakapan santai dalam bahasa Jerman"}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-xs">
-          <button
-            type="button"
-            onClick={() => setShowText((v) => !v)}
-            aria-label={showText ? "Sembunyikan teks" : "Tampilkan teks"}
-            className="w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center"
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              {showText ? "subtitles_off" : "subtitles"}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup"
-            className="w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center"
-          >
-            <span className="material-symbols-outlined text-[18px]">close</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Tutup"
+          className="w-9 h-9 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center"
+        >
+          <span className="material-symbols-outlined text-[18px]">close</span>
+        </button>
       </header>
 
       {/* Tab Bar */}
@@ -261,7 +236,7 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
         </button>
       </div>
 
-      {/* CV Input (Ausbildung only, before first message) */}
+      {/* CV Input (Ausbildung only) */}
       {isAusbildung && !cvSubmitted && (
         <div className="px-lg py-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
           <p className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-xs">
@@ -288,8 +263,8 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
         </div>
       )}
 
-      {/* Chat area */}
-      <div className="flex-1 overflow-y-auto px-lg py-md flex flex-col gap-sm">
+      {/* Chat area — bubble selalu terlihat */}
+      <div className="flex-1 overflow-y-auto px-lg py-md flex flex-col gap-md">
         {messages.length === 0 && !(isAusbildung && !cvSubmitted) && (
           <div className="flex flex-col items-center justify-center h-full gap-md text-center">
             <span className="material-symbols-outlined text-[48px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -298,33 +273,45 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
             <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
               {isAusbildung
                 ? "Tekan mic dan mulai berbicara Bahasa Jerman."
-                : "Tekan tombol mic dan mulai ngobrol."}
+                : "Tekan mic dan mulai berbicara Bahasa Jerman."}
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-70">
               {isAusbildung
                 ? "Interviewer berbahasa Jerman. Jawab sebaik mungkin!"
-                : "Topik bebas — cerita, tanya, curhat, apapun!"}
+                : "Bicara santai dalam Bahasa Jerman. AI akan balas Jerman + artinya."}
             </p>
           </div>
         )}
 
-        {(showText || isAusbildung) &&
-          messages.map((m, i) => (
+        {messages.map((m, i) => (
+          <div
+            key={i}
+            className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
+          >
             <div
-              key={i}
-              className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+              className={`max-w-[85%] rounded-lg px-md py-sm font-body text-body-md ${
+                m.role === "user"
+                  ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded-tr-sm"
+                  : "bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-tl-sm border border-light-outline-variant dark:border-dark-outline-variant"
+              }`}
             >
-              <div
-                className={`max-w-[80%] rounded-lg px-md py-sm font-body text-body-md ${
-                  m.role === "user"
-                    ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded-tr-sm"
-                    : "bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-tl-sm border border-light-outline-variant dark:border-dark-outline-variant"
-                }`}
-              >
-                {m.text}
-              </div>
+              {m.text}
             </div>
-          ))}
+
+            {/* Tombol ulangi suara — hanya untuk pesan AI */}
+            {m.role === "ai" && (
+              <button
+                type="button"
+                onClick={() => speakDe(m.text)}
+                aria-label="Ulangi suara"
+                className="mt-xs flex items-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+              >
+                <span className="material-symbols-outlined text-[16px]">volume_up</span>
+                <span className="font-body text-body-sm">Ulangi</span>
+              </button>
+            )}
+          </div>
+        ))}
 
         {loading && (
           <div className="flex justify-start">
@@ -359,7 +346,9 @@ export function FreeChatModal({ open, onClose }: FreeChatModalProps) {
               }
             }}
             placeholder={
-              isAusbildung ? "Ketik jawaban dalam Bahasa Jerman..." : "Ketik pesan..."
+              isAusbildung
+                ? "Ketik jawaban dalam Bahasa Jerman..."
+                : "Ketik dalam Bahasa Jerman..."
             }
             className="flex-1 px-md py-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-[16px]"
           />
